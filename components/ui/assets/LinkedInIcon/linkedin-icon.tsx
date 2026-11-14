@@ -6,7 +6,7 @@ const LinkedInIcon: React.FC = () => {
   return (
     <MotionButton variant='ghost' size='icon' {...iconAnimation}>
       <SocialIcon
-        url='https://www.linkedin.com/in/alexandra-hosp/'
+        url='https://www.linkedin.com/in/alexandra-hepburn/'
         bgColor='var(--color-foreground)'
         fgColor='var(--color-background)'
         className='object-contain'
@@ -24,7 +24,7 @@ export const LargeLinkednIcon: React.FC = () => {
   return (
     <MotionButton variant='ghost' size='iconLarge' {...iconAnimation}>
       <SocialIcon
-        url='https://www.linkedin.com/in/alexandra-hosp/'
+        url='https://www.linkedin.com/in/alexandra-hepburn/'
         bgColor='var(--color-foreground)'
         fgColor='var(--color-background)'
         className='object-contain'

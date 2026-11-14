@@ -32,7 +32,7 @@ const headingVariants = cva(
           'bg-clip-text text-transparent bg-gradient-to-r from-[var(--color-muted)] to-[var(--color-foreground)] drop-shadow-lg',
         h2accent: 'text-[var(--color-accent)]',
         h2accentgradient:
-          'bg-clip-text text-transparent bg-gradient-to-r from-[var(--color-accent)] to-[var(--color-accent-active)] drop-shadow-md',
+          'bg-clip-text text-transparent bg-gradient-to-r from-[var(--color-accent)] to-[var(--color-accent-active)]',
         lighter: 'text-[var(--color-muted)]',
         white:
           'text-[var(--color-background)] dark:text-[var(--color-foreground)]',
