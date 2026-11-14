@@ -62,7 +62,7 @@ const NavigationBar = () => {
         <div className='hidden md:flex place-content-center'>
           <LogoIconLarge />
           <Heading as='h2' color='default' size='h2Tiny'>
-            Alex Hosp
+            Alex Hepburn
           </Heading>
         </div>
       </div>

@@ -6,15 +6,15 @@ import { Metadata } from 'next';
 
 // Define metadata
 export const metadata: Metadata = {
-  title: 'Alex Hosp - About Me',
-  description: 'Discover more about Alex Hosp, developer & data analyst.',
+  title: 'Alex Hepburn - About Me',
+  description: 'Discover more about Alex Hepburn, developer & data analyst.',
   keywords: [
-    'About Alex Hosp',
+    'About Alex Hepburn',
     'Web Developer',
     'Scalable Apps',
     'Data Analyst',
   ],
-  authors: [{ name: 'Alex Hosp' }],
+  authors: [{ name: 'Alex Hepburn' }],
 };
 
 // all these should be loaded from the database in the next version

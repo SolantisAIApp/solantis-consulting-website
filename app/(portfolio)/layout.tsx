@@ -18,65 +18,30 @@ const ThemeProvider = dynamic(
 );
 
 // this will be shown on Google!
-const siteTitle = 'Alex Hepburn | AI & Data Engineer';
-const siteDescription =
-  'I build production AI agents on enterprise data: LangGraph multi-agent systems plus the data engineering that gives them clean, reliable context.';
-
 export const metadata: Metadata = {
-  metadataBase: new URL('https://alexhepburn.dev'),
-  title: {
-    default: siteTitle,
-    template: '%s | Alex Hepburn',
-  },
-  description: siteDescription,
+  title: 'Alex Hepburn',
+  description: 'Scalable web apps and data solutions that drive growth.',
   generator: 'Next.js',
-  applicationName: 'Alex Hepburn',
+  applicationName: 'Portfolio Alex Hepburn',
   keywords: [
-    'AI Engineer',
-    'Data Engineer',
-    'AI Agent Development',
-    'Production AI Agents',
-    'Multi-Agent Systems',
-    'LangGraph',
-    'LangChain',
-    'LangSmith',
-    'RAG',
-    'LLM',
-    'Data Engineering',
-    'Context Engineering',
-    'PySpark',
-    'Microsoft Fabric',
-    'Azure',
-    'Azure AI Foundry',
+    'Web Applications',
     'Python',
-    'Contract AI Engineer',
-    'Freelance Data Engineer',
+    'Google Cloud Platform',
+    'Data Solutions',
+    'Machine Learning',
+    'Scalable Web Apps',
+    'Data Analysis',
+    'Data Engineering',
+    'Data Visualization',
+    'Cloud Computing',
+    'Performance Optimization',
+    'React',
+    'Next.js',
+    'Developer',
   ],
-  authors: [{ name: 'Alex Hepburn', url: 'https://alexhepburn.dev' }],
+  authors: [{ name: 'Alex Hepburn' }],
   creator: 'Alex Hepburn',
-  publisher: 'Alex Hepburn',
-  alternates: { canonical: '/' },
-  openGraph: {
-    type: 'website',
-    url: '/',
-    siteName: 'Alex Hepburn',
-    title: siteTitle,
-    description: siteDescription,
-    images: [
-      {
-        url: '/logo-blue.png',
-        width: 1024,
-        height: 1024,
-        alt: 'Alex Hepburn logo',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary',
-    title: siteTitle,
-    description: siteDescription,
-    images: ['/logo-blue.png'],
-  },
+  publisher: 'Alex Hepburn Dev',
   verification: { google: 'Kl1n8I2btHpdH8iBHrYhb8497J_1kfnWMgVNGOs4Jyc' },
 };
 
