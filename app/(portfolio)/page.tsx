@@ -84,7 +84,7 @@ const HomePage = async () => {
           </div>
           <div className='grid gap-5 grid-cols-2 grid-rows-1 mt-12 mx-auto max-w-xs md:max-w-full md:hidden'>
             <SmallCTAButton>
-              <Link href='/about'>My Focus</Link>
+              <Link href='/about'>About Me</Link>
             </SmallCTAButton>
             <SmallCTAButton>
               <Link href='/services'>My Services</Link>
@@ -92,7 +92,7 @@ const HomePage = async () => {
           </div>
           <div className='hidden md:grid gap-12 grid-cols-2 grid-rows-1 mt-12 md:mt-20 lg:max-w-sm lg:m-auto lg:mt-12 lg:mb-6'>
             <CTAButton className='!font-bold'>
-              <Link href='/about'>My Focus</Link>
+              <Link href='/about'>About Me</Link>
             </CTAButton>
             <CTAButton className='!font-bold'>
               <Link href='/services'>My Services</Link>
