@@ -77,20 +77,36 @@ export const PrivacyPolicyModal = () => {
             <DialogHeader>
               <DialogTitle>Privacy Policy</DialogTitle>
               <DialogDescription className='text-left'>
-                This article provides an overview how I store and process your
-                data to enhance your experience on my site.
+                What this site collects, and why.
               </DialogDescription>
             </DialogHeader>
-            <div className='grid flex-1 gap-2 overflow-y-auto mt-3 pr-2'>
-              <div className='text-left'>
-                Add Privacy Policy here as soon as I integrated analytics and
-                know how I will use it. This is going to be a long text and must
-                be well structured and scrollable. Lorem ipsum dolor sit amet
-                consectetur adipisicing elit. Amet explicabo illum officiis
-                fugit veniam consequuntur ipsa excepturi maiores rem doloremque
-                sit, doloribus nisi iusto dolor, officia totam omnis, error
-                quasi.
-              </div>
+            <div className='grid flex-1 gap-3 overflow-y-auto mt-3 pr-2 text-left text-sm'>
+              <p>
+                <strong>Contact form.</strong> When you send a message, I store
+                your email address, your message and the inquiry type you
+                choose, so I can reply. They are kept in a database hosted by
+                Supabase. Ask through the form and I will delete them.
+              </p>
+              <p>
+                <strong>Analytics.</strong> Google Analytics, loaded through
+                Google Tag Manager, counts visits and measures page speed. It
+                sets two cookies, _ga and _ga_PD5LZ99ZCW, to recognise returning
+                visitors. Vercel Speed Insights also measures page speed,
+                without cookies.
+              </p>
+              <p>
+                <strong>Videos.</strong> The About page embeds YouTube videos.
+                YouTube may set its own cookies when they load.
+              </p>
+              <p>
+                <strong>Hosting.</strong> The site runs on Vercel, which keeps
+                standard server logs.
+              </p>
+              <p>
+                Your light or dark mode choice is saved in your browser only.
+                Apart from the services named here, I do not share your data
+                with anyone.
+              </p>
             </div>
           </Card>
         </DialogContent>

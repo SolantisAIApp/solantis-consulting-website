@@ -52,7 +52,7 @@ const Footer = () => {
                 <li className='mb-4 flex place-content-center'>
                   <FooterMenuItem>
                     <a
-                      href='/cv_alexandra_hosp.pdf'
+                      href='/alexandra-hepburn-data-ai-engineer-cv.pdf'
                       target='_blank'
                       rel='noopener noreferrer'
                       download

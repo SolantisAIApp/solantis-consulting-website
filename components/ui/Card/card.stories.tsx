@@ -86,7 +86,7 @@ export const PrimaryCardRoundedThird: Story = {
   args: {
     color: 'solidPrimary',
     edge: 'rounded',
-    width: 'third',
+    width: 'quarter',
     children:
       'Use this card for key information and actions and to build a visual hierarchy of content. Make sure to add margins or grid gap in the parent container.',
   },
@@ -131,7 +131,7 @@ export const LightHighlightCardRoundedThird: Story = {
   args: {
     color: 'gradientPrimary',
     edge: 'rounded',
-    width: 'third',
+    width: 'quarter',
     children:
       'Use this card for interactive elements and key information, use for data visualizations and as background for forms. Make sure to add a transparent background to elements text elements used with it to ensure legibility.',
   },
@@ -191,7 +191,7 @@ export const DarkHighlightCardRoundedThird: Story = {
   args: {
     color: 'gradientSecondary',
     edge: 'rounded',
-    width: 'third',
+    width: 'quarter',
     children:
       'Use this card to highlight especially urgent information or to communicate a sense of high quality, can be used for presentation of services, projects or media galleries.',
   },
