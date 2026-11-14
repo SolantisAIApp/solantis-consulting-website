@@ -200,7 +200,7 @@ const HomePage = async () => {
                             </Text>
                           </div>
                           <div className='hidden md:block p-4'>
-                            <Text as='p' size='large' textColor='muted'>
+                            <Text as='p' size='large' textColor='default'>
                               {formatBoldText(service.shortDescription)}
                             </Text>
                           </div>
@@ -246,7 +246,7 @@ const HomePage = async () => {
               className='inline !text-left'
             >
               {Array.isArray(sectionTitles) ? sectionTitles[0] : undefined}
-              <span className='text-[var(--color-primary)] ml-2'>
+              <span className='text-[var(--color-muted)] ml-2'>
                 {Array.isArray(sectionTitles) ? sectionTitles[1] : undefined}
               </span>
             </Heading>

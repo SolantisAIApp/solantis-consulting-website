@@ -29,11 +29,11 @@ const headingVariants = cva(
       color: {
         default: 'text-[var(--color-foreground)]',
         h1accent:
-          'bg-clip-text text-transparent bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-foreground)] drop-shadow-lg',
+          'bg-clip-text text-transparent bg-gradient-to-r from-[var(--color-muted)] to-[var(--color-foreground)] drop-shadow-lg',
         h2accent: 'text-[var(--color-accent)]',
         h2accentgradient:
           'bg-clip-text text-transparent bg-gradient-to-r from-[var(--color-accent)] to-[var(--color-accent-active)] drop-shadow-md',
-        lighter: 'text-[var(--color-primary)]',
+        lighter: 'text-[var(--color-muted)]',
         white:
           'text-[var(--color-background)] dark:text-[var(--color-foreground)]',
       },
@@ -139,7 +139,7 @@ export const MotionHeading: React.FC<HeadingProps & MotionProps> = ({
         </motion.span>
         {spanText && (
           <motion.span
-            className='inline font-[var(--font-exo2)] text-[var(--color-primary)] tracking-[0.008em] ml-2'
+            className='inline font-[var(--font-exo2)] text-[var(--color-muted)] tracking-[0.008em] ml-2'
             aria-hidden
             initial='hidden'
             animate='visible'

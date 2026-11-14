@@ -134,7 +134,7 @@ const ServicesPage = async () => {
                     <Text
                       as='p'
                       size='small'
-                      textColor='muted'
+                      textColor='default'
                       className='leading-6 md:hidden'
                     >
                       {service.description}
@@ -142,7 +142,7 @@ const ServicesPage = async () => {
                     <Text
                       as='p'
                       size='large'
-                      textColor='muted'
+                      textColor='default'
                       className='hidden md:flex'
                     >
                       {service.description}

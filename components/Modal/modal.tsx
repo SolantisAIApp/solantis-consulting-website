@@ -238,7 +238,7 @@ export const ProjectModal: React.FC<{
                     className='inline !text-left md:hidden'
                   >
                     {`${title}.`}
-                    <span className='text-[var(--color-primary)] ml-1'>
+                    <span className='text-[var(--color-muted)] ml-1'>
                       Details
                     </span>
                   </Heading>
@@ -249,7 +249,7 @@ export const ProjectModal: React.FC<{
                     className='!text-left hidden md:inline'
                   >
                     {`${title}.`}
-                    <span className='text-[var(--color-primary)] ml-1'>
+                    <span className='text-[var(--color-muted)] ml-1'>
                       Details
                     </span>
                   </Heading>
