@@ -4,7 +4,7 @@ import { MotionButton } from '@/ui/Button/button';
 import { iconAnimation } from '@/ui/util/animation';
 
 export const ModeToggle = () => {
-  const { setTheme, theme: currentTheme } = useTheme();
+  const { setTheme, resolvedTheme: currentTheme } = useTheme();
 
   const toggleTheme = () => {
     const newTheme = currentTheme === 'light' ? 'dark' : 'light';
