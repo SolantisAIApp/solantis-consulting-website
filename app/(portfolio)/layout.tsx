@@ -18,30 +18,65 @@ const ThemeProvider = dynamic(
 );
 
 // this will be shown on Google!
+const siteTitle = 'Alex Hepburn | AI & Data Engineer';
+const siteDescription =
+  'I build production AI agents on enterprise data: LangGraph multi-agent systems plus the data engineering that gives them clean, reliable context.';
+
 export const metadata: Metadata = {
-  title: 'Alex Hosp',
-  description: 'Scalable web apps and data solutions that drive growth.',
+  metadataBase: new URL('https://alexhepburn.dev'),
+  title: {
+    default: siteTitle,
+    template: '%s | Alex Hepburn',
+  },
+  description: siteDescription,
   generator: 'Next.js',
-  applicationName: 'Portfolio Alex Hosp',
+  applicationName: 'Alex Hepburn',
   keywords: [
-    'Web Applications',
-    'Python',
-    'Google Cloud Platform',
-    'Data Solutions',
-    'Machine Learning',
-    'Scalable Web Apps',
-    'Data Analysis',
+    'AI Engineer',
+    'Data Engineer',
+    'AI Agent Development',
+    'Production AI Agents',
+    'Multi-Agent Systems',
+    'LangGraph',
+    'LangChain',
+    'LangSmith',
+    'RAG',
+    'LLM',
     'Data Engineering',
-    'Data Visualization',
-    'Cloud Computing',
-    'Performance Optimization',
-    'React',
-    'Next.js',
-    'Developer',
+    'Context Engineering',
+    'PySpark',
+    'Microsoft Fabric',
+    'Azure',
+    'Azure AI Foundry',
+    'Python',
+    'Contract AI Engineer',
+    'Freelance Data Engineer',
   ],
-  authors: [{ name: 'Alex Hosp' }],
-  creator: 'Alex Hosp',
-  publisher: 'Alex Hosp Dev',
+  authors: [{ name: 'Alex Hepburn', url: 'https://alexhepburn.dev' }],
+  creator: 'Alex Hepburn',
+  publisher: 'Alex Hepburn',
+  alternates: { canonical: '/' },
+  openGraph: {
+    type: 'website',
+    url: '/',
+    siteName: 'Alex Hepburn',
+    title: siteTitle,
+    description: siteDescription,
+    images: [
+      {
+        url: '/logo-blue.png',
+        width: 1024,
+        height: 1024,
+        alt: 'Alex Hepburn logo',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary',
+    title: siteTitle,
+    description: siteDescription,
+    images: ['/logo-blue.png'],
+  },
   verification: { google: 'Kl1n8I2btHpdH8iBHrYhb8497J_1kfnWMgVNGOs4Jyc' },
 };
 
