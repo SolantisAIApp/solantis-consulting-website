@@ -36,7 +36,7 @@ const config = {
         mercury: '#e6e6e8',
         electricBlue: '#007fff',
         darkElectricBlue: '#0861c5',
-        backgroundLight: '#e5e4e2',
+        backgroundLight: '#f8f8fe',
       },
       fontFamily: {
         display: ['var(--font-space-grotesk)'],

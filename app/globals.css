@@ -13,16 +13,27 @@
 }
 
 :root {
-  --color-background: #e5e4e2;
-  --color-foreground: #2a3439;
-  --color-black: #2a3439;
-  --color-primary: #aaaaaa;
-  --color-detail: #d1d1d1;
-  --color-accent: #0471e4;
+  /* Solantis background, oklch(0.98 0.008 290) */
+  --color-background: #f8f8fe;
+  /* Solantis foreground, oklch(0.18 0.03 280) */
+  --color-foreground: #0f101f;
+  --color-black: #0f101f;
+  --color-icon: #0f101f;
+  /* pale brand blue: service cards and FAQ box */
+  --color-primary: #c8d9ef;
+  /* blue-grey: faded second half of headings */
+  --color-muted: #8191a5;
+  /* pale brand blue at half strength: about, project and stats cards */
+  --color-detail: #e0e8f6;
+  /* brand: logo blue */
+  --color-accent: #006ee1;
   --color-accent-active: #0861c5;
-  --color-highlight: #7097a0;
-  --color-accent-soft: #56ccfd;
-  --color-destructive: #fe4011;
+  /* Solantis periwinkle, darkened to pass contrast as text */
+  --color-highlight: #5c6bc5;
+  /* Solantis logo sky, used for glows and soft borders */
+  --color-accent-soft: #7fc3f4;
+  /* Solantis destructive hue, darkened to pass contrast as text */
+  --color-destructive: #c43f3e;
 
   --radial-gradient-light: radial-gradient(
     circle at 50% center,
@@ -57,13 +68,20 @@
 }
 
 .dark {
-  --color-background: #1c2022;
-  --color-foreground: #e6e6e8;
-  --color-icon: #cbd5e1;
-  --color-primary: #50555c;
-  --color-detail: #20262a;
-  --color-accent-soft: #10325c;
-  --color-destructive: #ff7043;
+  /* Solantis dark background, oklch(0.16 0.025 280) */
+  --color-background: #0b0c18;
+  /* Solantis dark foreground, oklch(0.93 0.01 270) */
+  --color-foreground: #e5e8ef;
+  --color-icon: #cfd0db;
+  --color-primary: #273952;
+  --color-muted: #5c6a7d;
+  --color-detail: #192235;
+  /* Solantis logo periwinkle */
+  --color-highlight: #9fb9f8;
+  /* deep sky glow */
+  --color-accent-soft: #153758;
+  /* Solantis dark destructive, oklch(0.72 0.15 18) */
+  --color-destructive: #f47a81;
 
   --radial-gradient-light: radial-gradient(
     circle at 50% center,
