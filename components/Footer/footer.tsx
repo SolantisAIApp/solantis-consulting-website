@@ -72,15 +72,7 @@ const Footer = () => {
           <hr className='my-6 border-[var(--color-primary)] sm:mx-auto lg:my-8' />
           <div className='flex flex-col items-center text-center pb-1.5'>
             <Text as='p' textColor='default' size='small'>
-              © 2024 Alex Hepburn
-              <br />
-              <a
-                className='underline decoration-[var(--color-foreground)] decoration-from-font'
-                rel='license'
-                href='http://creativecommons.org/licenses/by/4.0/'
-              >
-                CC 4.0 International License
-              </a>
+              © 2026 Alex Hepburn
             </Text>
           </div>
         </div>
