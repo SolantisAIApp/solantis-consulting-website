@@ -7,15 +7,10 @@ import {
 import { RootLayout } from '@/ui/Layout/root-layout';
 import NavigationBar from '@/components/Header/dropdown-menu';
 import Footer from '@/components/Footer/footer';
-import dynamic from 'next/dynamic';
+import ThemeProvider from '@/components/ThemeProvider/theme-provider';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { GoogleTagManager } from '@next/third-parties/google';
 import { WebVitals } from '@/components/analytics/web-vitals';
-
-const ThemeProvider = dynamic(
-  () => import('@/components/ThemeProvider/theme-provider'),
-  { ssr: false },
-);
 
 // this will be shown on Google!
 export const metadata: Metadata = {
@@ -63,7 +58,11 @@ const Layout = ({
   children: React.ReactNode;
 }>) => {
   return (
-    <html lang='en' className={`${spaceGrotesk.variable} ${openSans.variable}`}>
+    <html
+      lang='en'
+      className={`${spaceGrotesk.variable} ${openSans.variable}`}
+      suppressHydrationWarning
+    >
       <GoogleTagManager gtmId='GTM-KLTDTBZ8' />
       <body className='bg-[var(--color-background)]'>
         <ThemeProvider>
