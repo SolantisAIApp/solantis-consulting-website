@@ -107,7 +107,7 @@ const HomePage = async () => {
             edge='sharp'
             width='full'
             color='solidDetail'
-            className='pt-0 lg:grid lg:gap-x-5 md:max-w-[90%] md:mx-auto md:mb-8 md:mt-24'
+            className='pt-0 lg:grid lg:grid-cols-[auto_1fr] lg:gap-x-5 md:max-w-[90%] md:mx-auto md:mb-8 md:mt-24'
           >
             <CardItemAnimationWrapper
               animate='scaleDown'
@@ -131,7 +131,7 @@ const HomePage = async () => {
                   size='large'
                   textColor='default'
                   style={{ whiteSpace: 'pre-wrap' }}
-                  className='pt-4 md:text-xl/8 tracking-wide lg:pt-12'
+                  className='pt-4 md:text-xl/8 tracking-wide lg:pt-12 !text-left max-w-prose mx-auto'
                 >
                   {item.shortDescription.replace(/\. /g, '.\n\n')}
                 </Text>
