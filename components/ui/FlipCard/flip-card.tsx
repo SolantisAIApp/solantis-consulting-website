@@ -7,14 +7,10 @@ import { Heading } from '@/ui/Heading/heading';
 import { Slot } from '@radix-ui/react-slot';
 import Text from '@/ui/Text/text';
 import { SmallCTAButton } from '@/ui/Button/cta-button';
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 
 interface FlipCardContent {
   title?: string | null;
   description?: string | null;
-  cta?: string | null;
-  ctaLink?: string | null;
 }
 
 export interface FlipCardProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -34,9 +30,6 @@ export const FlipCard = React.forwardRef<HTMLDivElement, FlipCardProps>(
   ({ frontContent, backContent, flipCardColor }, ref) => {
     const [isFlipped, setIsFlipped] = React.useState(false);
     const [isAnimating, setIsAnimating] = React.useState(false);
-    const router = useRouter();
-
-    const ctaRef = React.useRef<HTMLButtonElement>(null);
 
     const handleFlip = () => {
       if (!isAnimating) {
@@ -55,21 +48,7 @@ export const FlipCard = React.forwardRef<HTMLDivElement, FlipCardProps>(
 
     const handleAnimationComplete = () => {
       setIsAnimating(false);
-      if (isFlipped && ctaRef.current) {
-        setTimeout(() => {
-          ctaRef.current?.focus();
-        }, 400);
-      }
     };
-
-    const handleCtaKeyPress =
-      (link: string) => (event: React.KeyboardEvent<HTMLButtonElement>) => {
-        if (event.key === 'Enter' || event.key === ' ') {
-          console.log('navigating to: ', link);
-          event.preventDefault();
-          router.push(link);
-        }
-      };
 
     return (
       <motion.div
@@ -131,17 +110,6 @@ export const FlipCard = React.forwardRef<HTMLDivElement, FlipCardProps>(
                 <FlipCardDescription>
                   {backContent.description}
                 </FlipCardDescription>
-              )}
-              {backContent.cta && backContent.ctaLink && (
-                <SmallCTAButton
-                  aria-label='Learn More'
-                  tabIndex={0}
-                  onKeyDown={handleCtaKeyPress(backContent.ctaLink)}
-                  ref={ctaRef}
-                  className='mt-1.5 text-lg'
-                >
-                  <Link href={backContent.ctaLink}>{backContent.cta}</Link>
-                </SmallCTAButton>
               )}
             </FlipCardContent>
           </FlipCardBack>

@@ -13,9 +13,10 @@ export default defineConfig({
     trace: 'retain-on-failure',
   },
   // a production build, which is what visitors get, without a database address
+  // and without the token that reads drafts
   webServer: {
     command: `pnpm build && pnpm start --port ${PORT}`,
-    env: { DATABASE_URL: '' },
+    env: { DATABASE_URL: '', SANITY_API_READ_TOKEN: '' },
     url: `${BASE_URL}/contact`,
     reuseExistingServer: false,
     timeout: 240_000,
