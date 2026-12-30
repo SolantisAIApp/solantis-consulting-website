@@ -13,7 +13,7 @@ import {
   getAboutContent,
   getServicesContent,
   getProjectsContent,
-  getFaqContent,
+  getQuestions,
 } from '@/lib/data';
 import { CardItemAnimationWrapper } from '@/ui/util/animation-wrapper';
 import Image from 'next/image';
@@ -34,7 +34,7 @@ const HomePage = async () => {
   const aboutContent = await getAboutContent();
   const servicesContent = await getServicesContent();
   const projectsContent = await getProjectsContent();
-  const faqContent = await getFaqContent();
+  const questions = await getQuestions();
   const flipCardColors: FlipCardProps['flipCardColor'][] = [
     'gradientPrimary',
     'gradientGrayPrimary',
@@ -319,32 +319,16 @@ const HomePage = async () => {
         </Heading>
       </div>
       <Card color='solidPrimary' edge='rounded' className='mx-auto max-w[90vw]'>
-        <div className='w-full grid grid-cols-1 grid-rows-4 gap-y-4 md:gap-x-7 md:gap-y-7 md:grid-cols-2 md:grid-rows-2'>
-          {[...faqContent]
-            .sort((first, second) => first.id - second.id)
-            .map((item, index) => {
-              const frontContent = {
-                title: item.title,
-              };
-              const backContent = {
-                title: item.shortDescription,
-                description: item.description,
-                cta: item.cta,
-                ctaLink: item.ctaLink,
-              };
-
-              const colorIndex = index % flipCardColors.length;
-              const flipCardColor = flipCardColors[colorIndex];
-              return (
-                <CardItemAnimationWrapper animate='floatUp' key={item.id}>
-                  <FlipCard
-                    frontContent={frontContent}
-                    backContent={backContent}
-                    flipCardColor={flipCardColor}
-                  />
-                </CardItemAnimationWrapper>
-              );
-            })}
+        <div className='w-full grid grid-cols-1 gap-y-4 md:gap-x-7 md:gap-y-7 md:grid-cols-2'>
+          {questions.map(({ _id, question, answer }, index) => (
+            <CardItemAnimationWrapper animate='floatUp' key={_id}>
+              <FlipCard
+                frontContent={{ title: question }}
+                backContent={{ description: answer }}
+                flipCardColor={flipCardColors[index % flipCardColors.length]}
+              />
+            </CardItemAnimationWrapper>
+          ))}
         </div>
       </Card>
     </main>

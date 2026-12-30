@@ -1,4 +1,9 @@
-import { expect, test, type Page } from '@playwright/test';
+import {
+  expect,
+  test,
+  type APIRequestContext,
+  type Page,
+} from '@playwright/test';
 
 const PAGES = [
   { path: '/', heading: `let's make` },
@@ -27,9 +32,46 @@ const OTHER_COMPANIES = new RegExp(
   ].join('|'),
 );
 
+// what anyone can read from Sanity without a token: the published questions
+const PUBLISHED_QUESTIONS_URL =
+  'https://969qmoru.api.sanity.io/v2026-03-01/data/query/production?query=' +
+  encodeURIComponent(
+    '*[_type == "question"] | order(position asc) {question, answer}',
+  );
+
+interface Question {
+  question: string;
+  answer: string;
+}
+
+async function readPublishedQuestions(request: APIRequestContext) {
+  const response = await request.get(PUBLISHED_QUESTIONS_URL);
+  expect(response.status()).toBe(200);
+  const { result } = (await response.json()) as { result: Question[] };
+  expect(result.length).toBeGreaterThan(0);
+  return result;
+}
+
+async function checkQuestionsOnPage(page: Page, questions: Question[]) {
+  const pageText = (await page.locator('main').textContent()) ?? '';
+  const places = questions.map(({ question }) => pageText.indexOf(question));
+  expect(places).not.toContain(-1);
+  expect(places).toEqual([...places].sort((left, right) => left - right));
+
+  await page.getByRole('button', { name: 'Flip Card' }).first().click();
+  // a trial click only passes when the answer faces the visitor
+  await page
+    .getByText(questions[0].answer, { exact: true })
+    .filter({ visible: true })
+    .click({ trial: true });
+}
+
 async function readServerHtml(page: Page, html: string) {
   const content = await page.evaluate((source) => {
     const parsed = new DOMParser().parseFromString(source, 'text/html');
+    parsed.querySelectorAll('script').forEach((script) => {
+      script.remove();
+    });
     const headings = [...parsed.querySelectorAll('h1')].map(
       (heading) => heading.textContent,
     );
@@ -60,10 +102,18 @@ for (const { path, heading } of PAGES) {
         expect(server.text).toContain(text);
       }
 
+      const questions =
+        path === '/' ? await readPublishedQuestions(request) : [];
+      for (const { question, answer } of questions) {
+        expect(server.text).toContain(question);
+        expect(server.text).toContain(answer);
+      }
+
       await page.goto(path);
       await expect(page.locator('h1')).toHaveCount(1);
       await expect(page.locator('h1')).toHaveText(heading);
       await expect(page.getByRole('contentinfo')).toBeVisible();
+      if (path === '/') await checkQuestionsOnPage(page, questions);
 
       await page
         .getByRole('banner')

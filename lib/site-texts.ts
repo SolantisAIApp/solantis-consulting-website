@@ -34,15 +34,6 @@ export interface ProjectContent {
   };
 }
 
-export interface FaqContent {
-  id: number;
-  title: string;
-  shortDescription: string;
-  description: string;
-  cta: string;
-  ctaLink: string;
-}
-
 export const aboutContent: AboutContent[] = [
   {
     id: 1,
@@ -168,47 +159,5 @@ export const projectsContent: ProjectContent[] = [
         ],
       },
     },
-  },
-];
-
-export const faqContent: FaqContent[] = [
-  {
-    id: 11,
-    title:
-      'How can I optimize my efficiency using data analysis and machine learning?',
-    shortDescription:
-      'Data analysis and machine learning give you confidence in your decisions & help you discover and do things more accurately and quickly.',
-    description:
-      'Data analysis reveals hidden patterns in your data, while machine learning learns from those patterns and automates the discovery of new results. Data analysis results provide a clearer picture of what’s happening, and automating their discovery with ML saves significant time and effort. By transforming raw data into actionable insights and automating key processes, data analysis, and machine learning become powerful tools for optimizing efficiency and achieving goals.',
-    cta: 'Learn More',
-    ctaLink: '/services',
-  },
-  {
-    id: 12,
-    title: 'How long will it take to build my custom website or app?',
-    shortDescription:
-      'It depends on the core objectives and time constraints of a project.',
-    description:
-      'Development time for custom websites or apps ranges from as little as two weeks for simple projects to several months for more complex platforms. In order to continuously meet deadlines it’s crucial to align the project scope to its core objectives, emphasizing ongoing optimization post-launch.',
-    cta: 'Get a Quote',
-    ctaLink: '/contact',
-  },
-  {
-    id: 13,
-    title: 'What does it take to make great ideas grow?',
-    shortDescription:
-      'It takes a clear vision, strategic planning and a dedication to evolve based on user feedback.',
-    description: `Great ideas start as initial sparks and evolve into testable hypotheses with web products. A clear vision and measurable success criteria guide an app's creation, while using user data to effectively develop new features drives its evolution. This process ensures that the app continuously stays aligned with the core vision and achieves sustained growth.`,
-    cta: 'Discover More',
-    ctaLink: '/contact',
-  },
-  {
-    id: 14,
-    title: 'Do you want to know a fun fact about me?',
-    shortDescription: 'Here it is…',
-    description:
-      'It’s my dream to use machine learning to interact with the planet we’re on more intelligently. Having a closer look at at my houseplant, it became clear to me that my plant is just one part of a vast network of unexplored data that I believe holds the solutions for many of the environmental challenges we’re facing. Discovering these solutions starts with a more efficient communication with the plants and animals around us, that’s what I’m working on in my spare time. Get in touch if you’re interested in joining me on this project.',
-    cta: 'About Me',
-    ctaLink: '/about',
   },
 ];
