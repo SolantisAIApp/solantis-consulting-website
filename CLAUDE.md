@@ -3,7 +3,7 @@
 The website of Solantis Consulting at alexhepburn.dev. It shows CEOs and founders what Solantis
 Consulting does for their business and leads them to book a free call.
 
-Git mode: read-only
+Git mode: PR workflow
 
 ## Commands
 
