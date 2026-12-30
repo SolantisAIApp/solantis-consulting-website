@@ -4,8 +4,7 @@
     "google",
     "plugin:@typescript-eslint/strict-type-checked",
     "plugin:@typescript-eslint/stylistic-type-checked",
-    "prettier",
-    "plugin:storybook/recommended"
+    "prettier"
   ],
   "ignorePatterns": ["next-env.d.ts", "design/"],
   "parser": "@typescript-eslint/parser",
