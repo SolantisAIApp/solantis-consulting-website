@@ -53,3 +53,13 @@ notes.*
 # Ignore Supabase CLI configuration
 supabase/
 
+# Claude's local files
+CLAUDE.local.md
+.claude/settings.local.json
+claude_scratchpad/
+
+# plans, specs and notes stay on the owner's computer
+docs/plans/
+docs/specs/
+notes/
+
