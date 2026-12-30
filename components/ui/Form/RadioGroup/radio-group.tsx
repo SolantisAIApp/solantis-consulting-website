@@ -36,11 +36,11 @@ const RadioGroupItem = React.forwardRef<
     >
       <RadioGroupPrimitive.Indicator className='flex items-center justify-center relative'>
         <motion.div
-          className='absolute flex items-center justify-center inset-0 bg-(--color-accent) rounded-full h-full w-full'
+          className='absolute flex items-center justify-center inset-0 bg-(--old-brand) rounded-full h-full w-full'
           animate={{ scale: 1.2 }}
           initial={{ scale: 0.5 }}
         >
-          <Circle className='h-2 w-2 fill-(--color-accent) text-(--color-accent-soft)' />
+          <Circle className='h-2 w-2 fill-(--old-brand) text-(--color-accent-soft)' />
         </motion.div>
       </RadioGroupPrimitive.Indicator>
     </RadioGroupPrimitive.Item>

@@ -1,4 +1,5 @@
-import { MotionHeading, Heading } from '@/ui/Heading/heading';
+import { TwoPartHeading, Heading } from '@/ui/Heading/heading';
+import { COLUMN } from '@/ui/Band/band';
 import { CardItemAnimationWrapper } from '@/ui/util/animation-wrapper';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/ui/Tabs/tabs';
 import { Card, CardHeader, CardContent } from '@/ui/Card/card';
@@ -8,14 +9,12 @@ import { ImagePlaceholder } from '@/ui/ImagePlaceholder/image-placeholder';
 const ContactPage = () => {
   return (
     <div className='overflow-x-hidden'>
-      <div className='md:mt-12'>
-        <MotionHeading
-          as='h2'
-          color='default'
-          size='h2Small'
-          text='Contact.'
-          spanText="Let's Build the Future Together."
-        ></MotionHeading>
+      <div className={`${COLUMN} pt-6 md:pt-16`}>
+        <TwoPartHeading
+          as='h1'
+          first='Contact.'
+          second="Let's Build the Future Together."
+        />
       </div>
       <CardItemAnimationWrapper
         animate='floatUp'

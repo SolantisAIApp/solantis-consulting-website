@@ -1,4 +1,5 @@
-import { MotionHeading } from '@/ui/Heading/heading';
+import { TwoPartHeading } from '@/ui/Heading/heading';
+import { COLUMN } from '@/ui/Band/band';
 import { getServicesContent } from '@/lib/data';
 import { ServiceIcon } from '@/ui/assets/ServiceIcon/service-icon';
 import {
@@ -52,14 +53,8 @@ const ServicesPage = async () => {
 
   return (
     <>
-      <div className='md:mt-12'>
-        <MotionHeading
-          as='h2'
-          color='default'
-          size='h2Small'
-          text='Services.'
-          spanText='What I Do.'
-        ></MotionHeading>
+      <div className={`${COLUMN} pt-6 md:pt-16`}>
+        <TwoPartHeading as='h1' first='Services.' second='What I Do.' />
       </div>
       <div className='grid grid-cols-1 gap-y-4 p-6 lg:grid-cols-12 mx-auto md:px-8 lg:px-16 lg:gap-x-6 lg:items-center'>
         {[...servicesContent]
@@ -71,7 +66,7 @@ const ServicesPage = async () => {
             // Map to render Cards
             let cardStyles: CardStyles = {
               color: 'gradientGrayDetail',
-              border: 'border-2 border-(--color-primary)',
+              border: 'border-2 border-(--old-card)',
               iconColor: 'text-(--color-foreground)',
               gridClass: 'col-span-5',
             };
@@ -80,7 +75,7 @@ const ServicesPage = async () => {
               cardStyles = {
                 color: 'gradientPrimary',
                 border: 'border-2 border-(--color-accent-soft)',
-                iconColor: 'text-(--color-accent)',
+                iconColor: 'text-(--old-brand)',
                 gridClass: 'col-span-7 lg:my-1 lg:mr-8',
               };
             }

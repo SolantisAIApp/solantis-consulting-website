@@ -1,4 +1,5 @@
-import { MotionHeading } from '@/ui/Heading/heading';
+import { TwoPartHeading } from '@/ui/Heading/heading';
+import { COLUMN } from '@/ui/Band/band';
 import { GitHubData } from '@/components/GitHubData/GitHubData';
 import { Suspense } from 'react';
 import Text from '@/ui/Text/text';
@@ -43,25 +44,12 @@ const LoadingPlaceholder = () => {
 const ProjectsPage = () => {
   return (
     <>
-      <div className='md:mt-12'>
-        <div className='hidden md:flex'>
-          <MotionHeading
-            as='h2'
-            color='default'
-            size='h2Small'
-            text='Projects.'
-            spanText='My Work in Progress.'
-          ></MotionHeading>
-        </div>
-        <div className='md:hidden'>
-          <MotionHeading
-            as='h2'
-            color='default'
-            size='h2Small'
-            text='Projects.'
-            spanText='Work in Progress.'
-          ></MotionHeading>
-        </div>
+      <div className={`${COLUMN} pt-6 md:pt-16`}>
+        <TwoPartHeading
+          as='h1'
+          first='Projects.'
+          second='My Work in Progress.'
+        />
       </div>
       <Suspense fallback={<LoadingPlaceholder />}>
         <GitHubData />

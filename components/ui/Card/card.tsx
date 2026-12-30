@@ -24,7 +24,7 @@ const cardVariants = cva(
         gradientGrayPrimary: 'bg-radial-gradient-primary',
         gradientGrayDetail: 'bg-radial-gradient-detail',
         solidPrimary:
-          'bg-(--color-primary) text-(--color-foreground) dark:[--color-foreground:#ffffff]',
+          'bg-(--old-card) text-(--color-foreground) dark:[--color-foreground:#ffffff]',
         solidBackground: 'bg-(--color-background)',
         solidDetail: 'bg-(--color-detail)',
       },

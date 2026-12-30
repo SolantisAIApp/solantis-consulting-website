@@ -1,0 +1,191 @@
+/* The site's motions, shown at /design-reference. Everything that moves is
+   inside the media query at the end, so nothing moves for a visitor whose
+   system asks for less motion. */
+
+@keyframes motion-rise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+@keyframes motion-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes motion-widen {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes motion-sun-up {
+  from {
+    transform: translateY(150px);
+  }
+}
+@keyframes motion-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* flip: a button with aria-expanded that holds the two faces */
+.motion-flip {
+  perspective: 1200px;
+}
+.motion-flip-faces {
+  display: grid;
+  transform-style: preserve-3d;
+}
+.motion-flip-faces > * {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+}
+.motion-flip-faces > :last-child,
+.motion-flip[aria-expanded='true'] .motion-flip-faces {
+  transform: rotateY(180deg);
+}
+
+/* slide: a row of cards that snaps to the middle */
+.motion-slide {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.motion-slide > * {
+  flex: none;
+  scroll-snap-align: center;
+}
+
+/* expand: data-open on the part, one child that holds the content */
+.motion-expand {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+}
+.motion-expand[data-open='true'] {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+.motion-expand > * {
+  overflow: hidden;
+}
+
+/* the phone menu fades in over the page, at the speed of expand */
+.phone-menu {
+  visibility: hidden;
+  opacity: 0;
+}
+.phone-menu[data-menu='open'] {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* light: --light-x and --light-y hold its distance from the middle */
+.motion-light {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.motion-light::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  z-index: -1;
+  width: min(100%, 720px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--brand-1) 60%, transparent),
+    color-mix(in srgb, var(--brand-3) 34%, transparent) 55%,
+    transparent
+  );
+  opacity: 0.55;
+  transform: translate(var(--light-x, 0px), var(--light-y, 0px));
+}
+
+/* tree: the two rows, the sun, the branches with pathLength 1, the dots */
+.motion-tree .tree-row {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .motion-hover {
+    transition:
+      color var(--duration-fast),
+      background-color var(--duration-fast);
+  }
+
+  .motion-enter {
+    animation: motion-rise var(--duration-enter) var(--ease-out) backwards;
+  }
+
+  .motion-reveal[data-reveal='waiting'] {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  .motion-reveal[data-reveal='shown'] {
+    transition:
+      opacity var(--duration-enter) var(--ease-out),
+      transform var(--duration-enter) var(--ease-out);
+  }
+
+  .motion-draw {
+    stroke-dasharray: 1;
+    animation: motion-draw 900ms var(--ease-smooth) backwards;
+  }
+
+  .motion-flip-faces {
+    transition: transform var(--duration-enter) var(--ease-smooth);
+  }
+
+  .motion-slide {
+    scroll-behavior: smooth;
+  }
+
+  .motion-expand {
+    transition:
+      grid-template-rows var(--duration-expand) var(--ease-smooth),
+      visibility var(--duration-expand);
+  }
+
+  .phone-menu {
+    transition:
+      opacity var(--duration-expand) var(--ease-smooth),
+      visibility var(--duration-expand);
+  }
+
+  .motion-light::before {
+    transition: transform 600ms var(--ease-out);
+  }
+
+  .motion-tree .tree-row {
+    animation: motion-widen 600ms var(--ease-out) backwards;
+  }
+  .motion-tree .tree-row + .tree-row {
+    animation-delay: 150ms;
+  }
+  .motion-tree .tree-sun {
+    animation: motion-sun-up 1600ms var(--ease-out) 300ms backwards;
+  }
+  .motion-tree .tree-branch {
+    stroke-dasharray: 1;
+    animation: motion-draw 900ms var(--ease-smooth) 500ms backwards;
+  }
+  .motion-tree .tree-branch:nth-child(n + 2) {
+    animation-delay: 900ms;
+  }
+  .motion-tree .tree-branch:nth-child(n + 4) {
+    animation-delay: 1200ms;
+  }
+  .motion-tree .tree-branch:nth-child(n + 6) {
+    animation-delay: 1500ms;
+  }
+  .motion-tree .tree-dots {
+    animation: motion-fade 600ms var(--ease-out) 2100ms backwards;
+  }
+}

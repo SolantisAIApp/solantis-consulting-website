@@ -54,7 +54,7 @@ interface SmallCTAButtonProps {
     | 'gradient'
     | null
     | undefined;
-  size?: 'default' | 'nav' | 'xs' | 'sm' | 'lg' | 'icon' | null | undefined;
+  size?: 'default' | 'xs' | 'sm' | 'lg' | 'icon' | null | undefined;
   children: React.ReactNode;
   className?: string;
   role?: string;

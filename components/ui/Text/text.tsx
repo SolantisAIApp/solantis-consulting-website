@@ -17,7 +17,7 @@ const textVariants = cva(['text-body'], {
       muted: 'text-(--color-foreground) opacity-80',
       accent: 'text-(--color-highlight) font-bold drop-shadow-xs',
       highlight:
-        'text-white px-2 py-1 rounded-sm bg-linear-to-tr from-(--color-accent-active) to-(--color-accent)',
+        'text-white px-2 py-1 rounded-sm bg-linear-to-tr from-(--color-accent-active) to-(--old-brand)',
     },
   },
   defaultVariants: {

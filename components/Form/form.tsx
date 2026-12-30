@@ -259,7 +259,7 @@ export const ContactForm = ({ fullForm }: { fullForm?: boolean }) => {
               type='submit'
               variant='cta'
               size='xs'
-              className='inline-flex place-items-center min-w-20 mt-1 drop-shadow-lg bg-(--color-background) text-(--color-foreground) border border-(--color-accent)'
+              className='inline-flex place-items-center min-w-20 mt-1 drop-shadow-lg bg-(--color-background) text-(--color-foreground) border border-(--old-brand)'
               disabled={isSubmitting}
             >
               {isSubmitting ? <LoadinSpinner /> : 'Submit'}

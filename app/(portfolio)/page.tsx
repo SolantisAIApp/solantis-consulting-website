@@ -62,22 +62,19 @@ const HomePage = async () => {
         edge='sharp'
         width='full'
         color='solidBackground'
-        className='justify-center pt-0 min-h-[75vh] md:mt-12'
+        className='justify-center pt-0 min-h-[75vh] mt-8 md:mt-12'
       >
         <div>
-          <MotionHeading
-            text='let&#x27;s make'
-            as='h1'
-            color='h2accent'
-            size='h2Big'
-          ></MotionHeading>
+          <Heading as='h1' color='h2accent' size='h2Big'>
+            let&#x27;s make
+          </Heading>
           <div>
             <HeroSVG />
           </div>
           <div>
             <MotionHeading
               text='great ideas grow'
-              as='h1'
+              as='h2'
               color='h2accentgradient'
               size='h1Default'
             ></MotionHeading>
@@ -243,7 +240,7 @@ const HomePage = async () => {
               className='inline text-left!'
             >
               {sectionTitles?.[0]}
-              <span className='text-(--color-muted) ml-2'>
+              <span className='text-(--old-faded-text) ml-2'>
                 {sectionTitles?.[1]}
               </span>
             </Heading>

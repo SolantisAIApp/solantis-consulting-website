@@ -1,155 +1,265 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
+@import './motion.css';
 
 @custom-variant dark (&:is(.dark *));
 
-@theme {
-  --color-mercury: #e6e6e8;
-  --color-electricBlue: #007fff;
-  --color-darkElectricBlue: #0861c5;
-  --color-backgroundLight: #f8f8fe;
+/* the names Tailwind makes classes from, such as bg-card; the values are the
+   ones of the Solantis app and stand below for light and dark */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-brand-accent: var(--brand-accent);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-line-strong: var(--line-strong);
+  --color-ring: var(--ring);
+  --color-brand-1: var(--brand-1);
+  --color-brand-2: var(--brand-2);
+  --color-brand-3: var(--brand-3);
+  --color-brand-4: var(--brand-4);
+  --color-brand-1-strong: var(--brand-1-strong);
+  --color-brand-2-strong: var(--brand-2-strong);
+  --color-brand-3-strong: var(--brand-3-strong);
+  --color-brand-4-strong: var(--brand-4-strong);
 
-  --font-display: var(--font-space-grotesk);
-  --font-body: var(--font-open-sans);
+  --shadow-card-glow: var(--card-glow);
 
-  --background-image-radial-gradient-light: var(--radial-gradient-light);
-  --background-image-radial-gradient-dark: var(--radial-gradient-dark);
-  --background-image-radial-gradient-primary: var(--radial-gradient-primary);
-  --background-image-radial-gradient-detail: var(--radial-gradient-detail);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-card: 24px;
 
-  --breakpoint-lg-mobile: 390px;
-
-  --default-ring-color: rgb(59 130 246 / 0.5);
+  --font-sans: var(--font-geist);
 }
 
-/* defaults for borders, placeholders and the pointer on buttons */
+:root {
+  --radius: 0.625rem;
+  --ease-smooth: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-out: cubic-bezier(0, 0, 0.58, 1);
+  --duration-fast: 150ms;
+  --duration-expand: 250ms;
+  --duration-enter: 500ms;
+
+  --background: oklch(0.945 0.025 288);
+  --foreground: oklch(0.2 0.035 280);
+  --card: oklch(0.985 0.008 290);
+  --card-foreground: oklch(0.2 0.035 280);
+  --popover: oklch(0.985 0.008 290);
+  --popover-foreground: oklch(0.2 0.035 280);
+  --primary: #5172cd;
+  --primary-foreground: #ffffff;
+  --primary-hover: #6582d2;
+  --secondary: oklch(0.9 0.03 290);
+  --secondary-foreground: oklch(0.25 0.03 290);
+  --muted: oklch(0.93 0.018 290);
+  --muted-foreground: oklch(0.5 0.035 288);
+  --accent: oklch(0.92 0.025 285);
+  --accent-foreground: oklch(0.2 0.035 280);
+  /* the brand color as text, deeper so it reads on the tinted page */
+  --brand-accent: #4165c8;
+  --destructive: #cc3e47;
+  --destructive-foreground: #ffffff;
+  --border: oklch(0.88 0.022 290);
+  --input: oklch(0.85 0.022 290);
+  --line-strong: oklch(0.8 0.02 290);
+  --ring: #5172cd;
+
+  /* the logo's colors: lavender, periwinkle, sky blue, aqua */
+  --brand-1: #c2b2f4;
+  --brand-2: #9fb9f8;
+  --brand-3: #7fc3f4;
+  --brand-4: #92dbe9;
+  --brand-1-strong: #8b74e8;
+  --brand-2-strong: #5f86ef;
+  --brand-3-strong: #3d9fe6;
+  --brand-4-strong: #3dbcd3;
+
+  /* how strong a glow in the logo's colors is, and the main card's glow */
+  --glow-strength: 55%;
+  --card-glow: 0 0 0 1px color-mix(in srgb, var(--brand-1) 55%, transparent),
+    -30px 10px 90px -20px color-mix(in srgb, var(--brand-1) 85%, transparent),
+    30px 20px 90px -20px color-mix(in srgb, var(--brand-4) 80%, transparent),
+    0 0 60px -10px color-mix(in srgb, var(--brand-2) 70%, transparent);
+}
+
+.dark {
+  --background: oklch(0.16 0.025 280);
+  --foreground: oklch(0.93 0.01 270);
+  --card: oklch(0.21 0.03 280);
+  --card-foreground: oklch(0.93 0.01 270);
+  --popover: oklch(0.21 0.03 280);
+  --popover-foreground: oklch(0.93 0.01 270);
+  --secondary: oklch(0.3 0.04 300);
+  --secondary-foreground: oklch(0.93 0.01 280);
+  --muted: oklch(0.25 0.02 280);
+  --muted-foreground: oklch(0.65 0.025 280);
+  --accent: oklch(0.28 0.03 280);
+  --accent-foreground: oklch(0.93 0.01 280);
+  --brand-accent: #9fb9f8;
+  --destructive: #f27d85;
+  --destructive-foreground: oklch(0.2 0.035 280);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --line-strong: oklch(1 0 0 / 22%);
+  --brand-1-strong: #a08ef0;
+  --brand-2-strong: #7a9ef4;
+  --brand-3-strong: #5fb3ef;
+  --brand-4-strong: #5ccbdf;
+  --glow-strength: 26%;
+  --card-glow: 0 0 60px -12px color-mix(in srgb, var(--brand-2) 35%, transparent);
+}
+
 @layer base {
   *,
   ::after,
   ::before,
   ::backdrop,
   ::file-selector-button {
-    border-color: #e5e7eb;
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply overflow-x-hidden bg-background text-foreground antialiased;
   }
   ::placeholder {
-    color: #9ca3af;
+    @apply text-muted-foreground;
   }
   button:not(:disabled),
-  [role='button']:not(:disabled) {
+  [role='button']:not([aria-disabled='true']),
+  a[href],
+  label[for],
+  summary {
     cursor: pointer;
+  }
+  /* the page behind the open phone menu doesn't scroll */
+  @media (width < 48rem) {
+    html:has([data-menu='open']) {
+      overflow: hidden;
+    }
   }
 }
 
-@layer base {
-  html {
-    @apply box-border font-body m-0 p-0;
+/* a soft glow behind a card's content, in the color --glow holds */
+@utility glow-behind {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: 0.55;
+    background: radial-gradient(
+      62% 58% at 50% 42%,
+      color-mix(in srgb, var(--glow) var(--glow-strength), transparent),
+      transparent 72%
+    );
   }
-  body {
-    @apply p-0 m-0;
-    @apply overflow-x-hidden;
-  }
+}
+
+/* the phone menu: the logo's colors rise from the bottom, like its sun */
+@utility glow-from-below {
+  background: radial-gradient(
+      120% 70% at 50% 100%,
+      color-mix(in srgb, var(--brand-1) var(--glow-strength), transparent),
+      color-mix(in srgb, var(--brand-2) var(--glow-strength), transparent) 40%,
+      color-mix(
+          in srgb,
+          var(--brand-4) calc(var(--glow-strength) / 2),
+          transparent
+        )
+        70%,
+      transparent
+    ),
+    var(--background);
+}
+
+/* === Names of the old pages. Each page step removes the ones it no longer
+   needs, and the last one removes this block. === */
+@theme {
+  --color-mercury: #e6e6e8;
+  --color-electricBlue: #007fff;
+  --color-darkElectricBlue: #0861c5;
+
+  --font-display: var(--font-geist);
+  --font-body: var(--font-geist);
+
+  --breakpoint-lg-mobile: 390px;
+  --default-ring-color: rgb(59 130 246 / 0.5);
+
+  --background-image-radial-gradient-light: var(--radial-gradient-light);
+  --background-image-radial-gradient-dark: var(--radial-gradient-dark);
+  --background-image-radial-gradient-primary: var(--radial-gradient-primary);
+  --background-image-radial-gradient-detail: var(--radial-gradient-detail);
 }
 
 :root {
-  /* Solantis background, oklch(0.98 0.008 290) */
-  --color-background: #f8f8fe;
-  /* Solantis foreground, oklch(0.18 0.03 280) */
-  --color-foreground: #0f101f;
-  --color-black: #0f101f;
-  --color-icon: #0f101f;
-  /* pale brand blue: service cards and FAQ box */
-  --color-primary: #c8d9ef;
-  /* blue-grey: faded second half of headings */
-  --color-muted: #8191a5;
-  /* pale brand blue at half strength: about, project and stats cards */
-  --color-detail: #e0e8f6;
-  /* brand: logo blue */
-  --color-accent: #006ee1;
-  --color-accent-active: #0861c5;
-  /* Solantis periwinkle, darkened to pass contrast as text */
-  --color-highlight: #5c6bc5;
-  /* Solantis logo sky, used for glows and soft borders */
-  --color-accent-soft: #7fc3f4;
-  /* Solantis destructive hue, darkened to pass contrast as text */
-  --color-destructive: #c43f3e;
+  --old-card: var(--card);
+  --old-faded-text: var(--muted-foreground);
+  --old-brand: var(--primary);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-destructive: var(--destructive);
+  --color-black: oklch(0.2 0.035 280);
+  --color-icon: var(--foreground);
+  --color-detail: var(--secondary);
+  --color-accent-active: var(--primary);
+  --color-highlight: var(--brand-accent);
+  --color-accent-soft: var(--brand-3);
 
   --radial-gradient-light: radial-gradient(
     circle at 50% center,
-    var(--color-background),
+    var(--background),
     var(--color-accent-soft) 50%,
-    var(--color-background) 75%,
-    var(--color-background) 75%
+    var(--background) 75%
   );
-
   --radial-gradient-dark: radial-gradient(
     circle at 50% center,
-    var(--color-background),
+    var(--background),
     var(--color-accent-active) 50%,
-    var(--color-background) 75%,
-    var(--color-background) 75%
+    var(--background) 75%
   );
   --radial-gradient-primary: radial-gradient(
     circle at 50% center,
-    var(--color-background),
-    var(--color-primary) 50%,
-    var(--color-background) 75%,
-    var(--color-background) 75%
+    var(--background),
+    var(--old-card) 50%,
+    var(--background) 75%
   );
-
   --radial-gradient-detail: radial-gradient(
     circle at 50% center,
-    var(--color-background),
+    var(--background),
     var(--color-detail) 50%,
-    var(--color-background) 75%,
-    var(--color-background) 75%
+    var(--background) 75%
   );
 }
 
 .dark {
-  /* Solantis dark background, oklch(0.16 0.025 280) */
-  --color-background: #0b0c18;
-  /* Solantis dark foreground, oklch(0.93 0.01 270) */
-  --color-foreground: #e5e8ef;
-  --color-icon: #cfd0db;
-  --color-primary: #273952;
-  --color-muted: #5c6a7d;
-  --color-detail: #192235;
-  /* Solantis logo periwinkle */
-  --color-highlight: #9fb9f8;
-  /* deep sky glow */
-  --color-accent-soft: #153758;
-  /* Solantis dark destructive, oklch(0.72 0.15 18) */
-  --color-destructive: #f47a81;
-
-  --radial-gradient-light: radial-gradient(
-    circle at 50% center,
-    var(--color-background),
-    var(--color-accent-soft) 50%,
-    var(--color-background) 75%,
-    var(--color-background) 75%
-  );
-
-  --radial-gradient-dark: radial-gradient(
-    circle at 50% center,
-    var(--color-background),
-    var(--color-accent-active) 50%,
-    var(--color-background) 75%,
-    var(--color-background) 75%
-  );
-
-  --radial-gradient-primary: radial-gradient(
-    circle at 50% center,
-    var(--color-background),
-    var(--color-primary) 50%,
-    var(--color-background) 75%,
-    var(--color-background) 75%
-  );
-
-  --radial-gradient-detail: radial-gradient(
-    circle at 50% center,
-    var(--color-background),
-    var(--color-primary) 50%,
-    var(--color-background) 75%,
-    var(--color-background) 75%
+  --color-detail: var(--muted);
+  /* the logo's sky blue, dimmed so white text reads on it */
+  --color-accent-soft: color-mix(
+    in srgb,
+    var(--brand-3) 28%,
+    var(--background)
   );
 }
