@@ -127,6 +127,13 @@
           <option value="e">E — your photo beside the words</option>
         </select>
       </label>
+      <label>Phone menu
+        <select id="menu">
+          <option value="panel">1 — a panel under the header</option>
+          <option value="full" selected>2 — a menu over the whole screen</option>
+          <option value="none">3 — no menu, links in the footer</option>
+        </select>
+      </label>
       <label>Headline
         <select id="h" data-home></select>
       </label>
@@ -176,7 +183,7 @@
         book: '/contact',
         options: null,
       };
-      const NAMES = ['page', 'view', 'hero', 'h', 'order', 'theme', 'width'];
+      const NAMES = ['page', 'view', 'hero', 'menu', 'h', 'order', 'theme', 'width'];
       const controls = Object.fromEntries(
         NAMES.map((name) => [name, document.getElementById(name)])
       );
@@ -190,10 +197,10 @@
 
       function afterAddress() {
         const options = new URLSearchParams(
-          ['hero', 'h', 'order', 'theme'].map((name) => [name, value(name)])
+          ['hero', 'menu', 'h', 'order', 'theme'].map((name) => [name, value(name)])
         );
         // a new number here makes the browser load the pages again instead of old copies
-        options.set('v', '5');
+        options.set('v', '6');
         return `pages/${value('page')}.html?${options}`;
       }
 
@@ -219,9 +226,10 @@
           .join('');
         fit();
 
-        document.getElementById('picks').textContent = isHome
+        const pagePicks = isHome
           ? `Hero ${value('hero').toUpperCase()}, headline ${Number(value('h')) + 1}, ${label('order').toLowerCase()}, ${label('theme').toLowerCase()}`
           : `${label('page')} page`;
+        document.getElementById('picks').textContent = `${pagePicks}, phone menu ${label('menu')}`;
       }
 
       // each page is drawn at its real width and scaled down to fit its pane
@@ -239,10 +247,16 @@
         });
       }
 
+      // the menu only shows on a phone, so picking one switches to that width
+      controls.menu.addEventListener('change', () => {
+        controls.width.value = '390';
+      });
       NAMES.forEach((name) => controls[name].addEventListener('change', show));
       addEventListener('resize', fit);
       // a link clicked inside the mockup moves the Page dropdown along
       addEventListener('message', (event) => {
+        // the theme button inside the mockup moves the Theme dropdown along
+        if (event.data && event.data.mockTheme) controls.theme.value = event.data.mockTheme;
         const page = event.data && event.data.mockPage;
         if (page && page !== value('page') && page in LIVE_PAGES) {
           controls.page.value = page;

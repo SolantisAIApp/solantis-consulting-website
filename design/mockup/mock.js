@@ -313,16 +313,74 @@ function photo(className, tint, style) {
 
 function header(page) {
   const current = (name) => (name === page ? ' aria-current="page"' : '');
-  return `<header class="site-header"><div class="col bar">
+  const kind = option('menu', 'full');
+  return `<header class="site-header site-header--${kind}"><div class="col bar">
     <a class="brand" data-go="home">${logo('')}<span>Solantis Consulting</span></a>
     <nav class="site-nav" aria-label="Pages">
       <a data-go="work"${current('work')}>Work</a>
       <a data-go="services"${current('services')}>Services</a>
       <a data-go="about"${current('about')}>About</a>
     </nav>
-    <a class="btn" data-go="book"><span class="wide">Book a free call</span><span class="narrow">Book a call</span></a>
-    <button class="btn btn--icon menu-btn" aria-label="Open the menu">☰</button>
-  </div></header>`;
+    <button class="btn btn--icon bar-theme" data-theme-switch></button>
+    <a class="btn bar-book" data-go="book"><span class="wide">Book a free call</span><span class="narrow">Book a call</span></a>
+    ${kind === 'none' ? '' : '<button class="btn btn--icon menu-btn" aria-label="Open the menu" aria-expanded="false" aria-controls="menu">☰</button>'}
+  </div>${kind === 'none' ? '' : phoneMenu(current)}</header>`;
+}
+
+// what the menu button opens on a phone
+function phoneMenu(current) {
+  return `<div class="menu" id="menu"><div class="menu-inner"><nav class="col" aria-label="Menu">
+    <a data-go="work"${current('work')}>Work</a>
+    <a data-go="services"${current('services')}>Services</a>
+    <a data-go="about"${current('about')}>About</a>
+    <button class="menu-theme" data-theme-switch data-with-text></button>
+    <a class="btn btn--lg menu-book" data-go="book">Book a free call</a>
+  </nav></div></div>`;
+}
+
+const MOON =
+  '<path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/>';
+const SUN =
+  '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>';
+
+function drawThemeButtons() {
+  const isDark = document.documentElement.classList.contains('dark');
+  const text = `Switch to the ${isDark ? 'light' : 'dark'} theme`;
+  document.querySelectorAll('[data-theme-switch]').forEach((button) => {
+    button.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${isDark ? SUN : MOON}</svg>${'withText' in button.dataset ? text : ''}`;
+    button.setAttribute('aria-label', text);
+  });
+}
+
+function setUpHeader() {
+  drawThemeButtons();
+  document.querySelectorAll('[data-theme-switch]').forEach((button) => {
+    button.onclick = () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      drawThemeButtons();
+      parent.postMessage({ mockTheme: isDark ? 'dark' : 'light' }, '*');
+    };
+  });
+
+  const bar = document.querySelector('.site-header');
+  const button = bar.querySelector('.menu-btn');
+  if (!button) return;
+  const setOpen = (isOpen) => {
+    bar.classList.toggle('is-open', isOpen);
+    button.textContent = isOpen ? '✕' : '☰';
+    button.setAttribute('aria-expanded', String(isOpen));
+    button.setAttribute(
+      'aria-label',
+      isOpen ? 'Close the menu' : 'Open the menu',
+    );
+  };
+  button.onclick = () => setOpen(!bar.classList.contains('is-open'));
+  addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') setOpen(false);
+  });
+  addEventListener('click', (event) => {
+    if (!bar.contains(event.target)) setOpen(false);
+  });
 }
 
 function footer() {
@@ -334,7 +392,6 @@ function footer() {
     <a class="link" data-go="book">Book a free call</a>
     <a class="link" href="#">LinkedIn</a>
     <a class="link" href="#">GitHub</a>
-    <a class="link" href="#">YouTube</a>
     <a class="link" href="#">Privacy policy</a>
   </div></footer>`;
 }
@@ -650,6 +707,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   document.body.insertAdjacentHTML('beforeend', tintFilters());
 
+  setUpHeader();
   setUpHero();
   if (page === 'home' && option('order', 'steps') === 'services') {
     const services = document.querySelector('[data-sec="services"]');

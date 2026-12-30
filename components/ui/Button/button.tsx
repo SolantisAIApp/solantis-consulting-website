@@ -12,26 +12,36 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: 'bg-primary text-primary-foreground hover:bg-primary/90',
+        brand:
+          'rounded-lg bg-primary text-primary-foreground hover:bg-primary-hover',
+        brandOutline:
+          'rounded-lg border border-line-strong text-foreground hover:bg-accent',
+        brandIcon: 'rounded-lg text-foreground hover:bg-accent',
+        // the variants below belong to the old pages
+        default: '',
         destructive:
           'cursor-pointer border border-(--color-foreground) text-(--color-foreground) bg-transparent  hover:border-(--color-destructive) hover:text-(--color-destructive)',
         outline:
-          'cursor-pointer border border-(--color-foreground) text-(--color-foreground) bg-(--color-background) hover:border-(--color-accent) hover:text-(--color-accent)',
-        cta: 'bg-(--color-accent) text-white hover:small-shadow rounded-full font-bold lg:font-normal font-display tracking-wider lg:tracking-[0.007em]',
+          'cursor-pointer border border-(--color-foreground) text-(--color-foreground) bg-(--color-background) hover:border-(--old-brand) hover:text-(--old-brand)',
+        cta: 'bg-(--old-brand) text-white hover:small-shadow rounded-full font-bold lg:font-normal font-display tracking-wider lg:tracking-[0.007em]',
         ghost: 'text-(--color-foreground) transition-colors',
         link: 'text-(--color-foreground)',
         gradient: 'text-transparent font-bold font-display uppercase text-xl',
       },
       size: {
+        small: 'h-8 px-3.5 text-[13px]',
+        regular: 'h-9 px-4',
+        large: 'h-12 px-7 text-base',
+        square: 'size-9',
+        // the smallest size a thumb hits easily
+        tap: 'size-11',
+        // the sizes below belong to the old pages
         default: 'h-11 px-4 py-2',
         xs: 'min-h-6 rounded-full px-4 py-1 text-base',
         sm: 'min-h-9 rounded-full px-5 py-1 lg:py-0 text-2xl lg:text-sm',
         lg: 'h-11 rounded-full px-8',
         icon: 'h-11 w-11',
         iconLarge: 'h-22 w-22',
-        nav: 'text-3xl font-bold text-left font-display tracking-wider lg:tracking-[0.09em] lg:text-sm lg:font-normal text-center',
-        footer:
-          'font-display tracking-wider tracking-[0.09em] text-sm font-normal text-center',
       },
     },
     defaultVariants: {

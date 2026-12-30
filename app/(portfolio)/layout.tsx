@@ -1,11 +1,8 @@
 import type { Metadata } from 'next';
 import '@/app/globals.css';
-import {
-  Space_Grotesk as displayFont,
-  Open_Sans as bodyFont,
-} from 'next/font/google';
+import { Geist } from 'next/font/google';
 import { RootLayout } from '@/ui/Layout/root-layout';
-import NavigationBar from '@/components/Header/dropdown-menu';
+import { SiteHeader } from '@/components/Header/site-header';
 import Footer from '@/components/Footer/footer';
 import ThemeProvider from '@/components/ThemeProvider/theme-provider';
 import { SpeedInsights } from '@vercel/speed-insights/next';
@@ -40,16 +37,10 @@ export const metadata: Metadata = {
   verification: { google: 'Kl1n8I2btHpdH8iBHrYhb8497J_1kfnWMgVNGOs4Jyc' },
 };
 
-const spaceGrotesk = displayFont({
+const geist = Geist({
   subsets: ['latin'],
   display: 'swap',
-  variable: '--font-space-grotesk',
-});
-
-const openSans = bodyFont({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-open-sans',
+  variable: '--font-geist',
 });
 
 const Layout = ({
@@ -58,15 +49,11 @@ const Layout = ({
   children: React.ReactNode;
 }>) => {
   return (
-    <html
-      lang='en'
-      className={`${spaceGrotesk.variable} ${openSans.variable}`}
-      suppressHydrationWarning
-    >
+    <html lang='en' className={geist.variable} suppressHydrationWarning>
       <GoogleTagManager gtmId='GTM-KLTDTBZ8' />
-      <body className='bg-(--color-background)'>
+      <body>
         <ThemeProvider>
-          <RootLayout header={<NavigationBar />} footer={<Footer />}>
+          <RootLayout header={<SiteHeader />} footer={<Footer />}>
             {children}
           </RootLayout>
         </ThemeProvider>

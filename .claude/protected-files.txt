@@ -5,3 +5,6 @@
 # Plan-scope tests are added below by name when the step that adds them starts. They stay for good.
 # The next line covers every approved spec-scope test.
 claude_scratchpad/*/spec_tests/**
+
+# feat/solantis-look
+tests/visitor-reads-every-page.spec.ts

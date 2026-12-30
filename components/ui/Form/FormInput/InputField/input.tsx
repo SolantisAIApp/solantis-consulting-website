@@ -5,7 +5,7 @@ import { cva, VariantProps } from 'class-variance-authority';
 
 const inputVariants = cva(
   [
-    'mt-2 focus:outline-0 autofill:transparent focus:ring-4 focus:ring-offset-1 focus:ring-offset-(--color-accent-soft) focus:ring-(--color-accent) tracking-wider text-body text-(--color-foreground) flex rounded-md border border-(--color-detail) bg-(--color-background) file:border-0 file:bg-transparent file:text-sm file:font-medium focus:bg-(--color-background) disabled:cursor-not-allowed disabled:opacity-50 transition-transform duration-150 ease-in-out',
+    'mt-2 focus:outline-0 autofill:transparent focus:ring-4 focus:ring-offset-1 focus:ring-offset-(--color-accent-soft) focus:ring-(--old-brand) tracking-wider text-body text-(--color-foreground) flex rounded-md border border-(--color-detail) bg-(--color-background) file:border-0 file:bg-transparent file:text-sm file:font-medium focus:bg-(--color-background) disabled:cursor-not-allowed disabled:opacity-50 transition-transform duration-150 ease-in-out',
   ],
   {
     variants: {

@@ -15,58 +15,17 @@ import Link from 'next/link';
 import { ImagePlaceholder } from '@/ui/ImagePlaceholder/image-placeholder';
 import { ProjectLink } from '@/lib/site-texts';
 
-import { Mail } from 'lucide-react';
 import { Card } from '@/ui/Card/card';
-import { iconAnimation } from '@/ui/util/animation';
-import { motion } from 'framer-motion';
-
-import { ContactForm } from '@/components/Form/form';
-import { FooterMenuItem } from '@/ui/MenuItem/menu-item';
-import Text from '@/ui/Text/text';
 import React from 'react';
 
-const MotionMail = motion.create(Mail);
-
-export const ContactFormModal = () => {
+export const PrivacyPolicyModal: React.FC<{ triggerClassName: string }> = ({
+  triggerClassName,
+}) => {
   return (
     <>
       <Dialog>
-        <DialogTrigger>
-          <MotionMail
-            {...iconAnimation}
-            style={{ height: '50px', width: '50px' }}
-            aria-label='Open the contact form'
-          />
-        </DialogTrigger>
-        <DialogContent>
-          <Card
-            color='gradientPrimary'
-            edge='rounded'
-            width='full'
-            className='backdrop-blur-lg w-88 md:w-full'
-          >
-            <DialogHeader>
-              <DialogTitle>Let&#39;s join Forces!</DialogTitle>
-              <Text as='p' size='small' textColor='muted'>
-                Interested in working together? I&#39;ll get in touch shortly.
-              </Text>
-            </DialogHeader>
-            <div className='grid flex-1 gap-2 mt-2.5'>
-              <ContactForm />
-            </div>
-          </Card>
-        </DialogContent>
-      </Dialog>
-    </>
-  );
-};
-
-export const PrivacyPolicyModal = () => {
-  return (
-    <>
-      <Dialog>
-        <DialogTrigger>
-          <FooterMenuItem isModalTrigger>Privacy Policy</FooterMenuItem>
+        <DialogTrigger className={triggerClassName}>
+          Privacy policy
         </DialogTrigger>
         <DialogContent>
           <Card
@@ -231,7 +190,7 @@ React.forwardRef<HTMLDivElement, serviceModalData>(
                     className='inline text-left! md:hidden'
                   >
                     {`${title}.`}
-                    <span className='text-(--color-muted) ml-1'>
+                    <span className='text-(--old-faded-text) ml-1'>
                       Details
                     </span>
                   </Heading>
@@ -242,7 +201,7 @@ React.forwardRef<HTMLDivElement, serviceModalData>(
                     className='text-left! hidden md:inline'
                   >
                     {`${title}.`}
-                    <span className='text-(--color-muted) ml-1'>
+                    <span className='text-(--old-faded-text) ml-1'>
                       Details
                     </span>
                   </Heading>

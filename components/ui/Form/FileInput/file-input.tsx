@@ -50,7 +50,7 @@ export const InputFile = forwardRef<HTMLInputElement, InputFileProps>(
       >
         <Label intent='labelAbove' htmlFor='file'>
           <span
-            className={`bg-(--color-detail) text-[var(--color-foreground)/80] px-4 py-2 rounded-full ${isFocused ? 'ring-2 ring-offset-1 ring-offset-(--color-accent-soft) ring-(--color-accent) text-body text-(--color-foreground) file:border-0 file:bg-transparent file:text-sm file:font-medium focus:bg-(--color-background) disabled:cursor-not-allowed disabled:opacity-50 transition-transform duration-150 ease-in-out' : ''}`}
+            className={`bg-(--color-detail) text-[var(--color-foreground)/80] px-4 py-2 rounded-full ${isFocused ? 'ring-2 ring-offset-1 ring-offset-(--color-accent-soft) ring-(--old-brand) text-body text-(--color-foreground) file:border-0 file:bg-transparent file:text-sm file:font-medium focus:bg-(--color-background) disabled:cursor-not-allowed disabled:opacity-50 transition-transform duration-150 ease-in-out' : ''}`}
           >
             Upload File
           </span>

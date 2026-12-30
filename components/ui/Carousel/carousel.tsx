@@ -367,7 +367,7 @@ const DotButton: React.FC<{
     <div className='flex flex-row flex-wrap justify-center items-center'>
       <Button
         className={` p-0 my-8 rounded-full bg-(--color-detail) h-4 w-4 ${
-          isSelected ? 'bg-(--color-accent)' : ''
+          isSelected ? 'bg-(--old-brand)' : ''
         }`}
         type='button'
         onClick={onClick}

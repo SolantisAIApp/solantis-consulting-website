@@ -1,4 +1,5 @@
-import { MotionHeading, Heading } from '@/ui/Heading/heading';
+import { TwoPartHeading, Heading } from '@/ui/Heading/heading';
+import { COLUMN } from '@/ui/Band/band';
 import { Card } from '@/ui/Card/card';
 import { VideoComponent } from '@/ui/YouTubeEmbed/video-component';
 import { CardItemAnimationWrapper } from '@/ui/util/animation-wrapper';
@@ -49,14 +50,8 @@ const introHeading = ['Values. ', 'Problem-Solving. ', 'Focus. '];
 const AboutPage = () => {
   return (
     <>
-      <div className='md:mt-12 mb-2'>
-        <MotionHeading
-          as='h2'
-          color='default'
-          size='h2Small'
-          text='About Me.'
-          spanText='Who I Am.'
-        ></MotionHeading>
+      <div className={`${COLUMN} py-6 md:pt-16`}>
+        <TwoPartHeading as='h1' first='About Me.' second='Who I Am.' />
       </div>
       <div className='md:grid'>
         {introHeading.map((item, index) => (
@@ -75,7 +70,7 @@ const AboutPage = () => {
               >
                 {item}
                 {index < introHeading.length - 1 && (
-                  <span className='text-(--color-muted) ml-2'>
+                  <span className='text-(--old-faded-text) ml-2'>
                     {introHeading.slice(index + 1).join(' ')}{' '}
                   </span>
                 )}
@@ -90,7 +85,7 @@ const AboutPage = () => {
               >
                 {item}
                 {index < introHeading.length - 1 && (
-                  <span className='text-(--color-muted) ml-2'>
+                  <span className='text-(--old-faded-text) ml-2'>
                     {introHeading.slice(index + 1).join(' ')}{' '}
                   </span>
                 )}

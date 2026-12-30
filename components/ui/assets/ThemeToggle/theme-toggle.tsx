@@ -1,9 +1,20 @@
+'use client';
+
 import { Moon, Sun } from 'lucide-react';
 import { useTheme } from 'next-themes';
-import { MotionButton } from '@/ui/Button/button';
-import { iconAnimation } from '@/ui/util/animation';
+import { cn } from '@/lib/utils';
+import { Button } from '@/ui/Button/button';
 
-export const ModeToggle = () => {
+interface ThemeToggleProps {
+  className?: string;
+  // shows the text next to the icon; without it only screen readers get it
+  showLabel?: boolean;
+}
+
+export const ThemeToggle = ({
+  className,
+  showLabel = false,
+}: ThemeToggleProps) => {
   const { setTheme, resolvedTheme: currentTheme } = useTheme();
 
   const toggleTheme = () => {
@@ -11,19 +22,26 @@ export const ModeToggle = () => {
     setTheme(newTheme);
   };
 
+  const labelClass = showLabel ? '' : 'sr-only';
+
   // Both icons render on the server and in the browser; CSS shows the right
   // one, so the server HTML matches the first browser render whatever the
   // theme.
   return (
-    <MotionButton
-      variant='ghost'
-      size='icon'
+    <Button
+      variant='brandIcon'
+      size='square'
       onClick={toggleTheme}
-      {...iconAnimation}
+      className={cn('gap-2.5', className)}
     >
-      <Moon className='h-[1.2rem] w-[1.2rem] transition-colors dark:hidden' />
-      <Sun className='h-[1.2rem] w-[1.2rem] transition-colors hidden dark:block' />
-      <span className='sr-only'>Toggle theme</span>
-    </MotionButton>
+      <Moon size={18} className='dark:hidden' />
+      <span className={cn(labelClass, 'dark:hidden')}>
+        Switch to the dark theme
+      </span>
+      <Sun size={18} className='hidden dark:block' />
+      <span className={cn(labelClass, 'hidden dark:block')}>
+        Switch to the light theme
+      </span>
+    </Button>
   );
 };
