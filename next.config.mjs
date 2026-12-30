@@ -2,15 +2,20 @@
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  images: {
-    remotePatterns: [
+  // temporary, because the new service pages reuse these addresses
+  redirects: () =>
+    Promise.resolve([
       {
-        protocol: 'https',
-        hostname: 'takpdarjgrwxjlffpfkw.supabase.co',
-        pathname: '/storage/v1/object/public/portfolio-media/images/**',
+        source: '/services/:path+',
+        destination: '/services',
+        permanent: false,
       },
-    ],
-  },
+      {
+        source: '/projects/:path+',
+        destination: '/projects',
+        permanent: false,
+      },
+    ]),
 };
 
 export default nextConfig;

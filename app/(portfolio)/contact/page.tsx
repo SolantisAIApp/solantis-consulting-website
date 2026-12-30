@@ -3,7 +3,7 @@ import { CardItemAnimationWrapper } from '@/ui/util/animation-wrapper';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/ui/Tabs/tabs';
 import { Card, CardHeader, CardContent } from '@/ui/Card/card';
 import { ContactForm } from '@/components/Form/form';
-import Image from 'next/image';
+import { ImagePlaceholder } from '@/ui/ImagePlaceholder/image-placeholder';
 
 const ContactPage = () => {
   return (
@@ -60,13 +60,7 @@ const ContactPage = () => {
                 </Heading>
               </CardHeader>
               <CardContent>
-                <Image
-                  src='https://takpdarjgrwxjlffpfkw.supabase.co/storage/v1/object/public/portfolio-media/images/contact/in-progress.png'
-                  alt='matrix code'
-                  width='960'
-                  height='640'
-                  className='md:max-h-[50vh] md:w-auto'
-                />
+                <ImagePlaceholder />
               </CardContent>
             </Card>
           </TabsContent>

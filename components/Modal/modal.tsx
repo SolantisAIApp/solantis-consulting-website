@@ -12,7 +12,8 @@ import {
 import { CardItemAnimationWrapper } from '@/ui/util/animation-wrapper';
 import { SmallCTAButton, CTAButton } from '@/ui/Button/cta-button';
 import Link from 'next/link';
-import Image from 'next/image';
+import { ImagePlaceholder } from '@/ui/ImagePlaceholder/image-placeholder';
+import { ProjectLink } from '@/lib/site-texts';
 
 import { Mail } from 'lucide-react';
 import { Card } from '@/ui/Card/card';
@@ -115,28 +116,12 @@ export const PrivacyPolicyModal = () => {
   );
 };
 
-interface Cta {
-  name: string;
-  link: string | null;
-}
-
-export type CtaData = Cta[] | undefined;
-
 export const ProjectModal: React.FC<{
   dialogTitle: string;
   bulletPoints: string[];
-  ctaName: string | null;
-  imageUrl: string;
-  imageAlt: string;
-  dialogCtaData: CtaData;
-}> = ({
-  dialogTitle,
-  bulletPoints,
-  ctaName,
-  imageUrl,
-  imageAlt,
-  dialogCtaData,
-}) => {
+  ctaName: string;
+  dialogCtaData: ProjectLink[];
+}> = ({ dialogTitle, bulletPoints, ctaName, dialogCtaData }) => {
   return (
     <Dialog>
       <DialogTrigger asChild>
@@ -157,17 +142,8 @@ export const ProjectModal: React.FC<{
         >
           <DialogHeader>
             <DialogTitle className='self-stretch'>{dialogTitle}</DialogTitle>
-            <Image
-              src={imageUrl ? imageUrl : '/project_fallback.webp'}
-              alt={
-                imageAlt ? imageAlt : 'illustration representing the project'
-              }
-              height={512}
-              width={512}
-              className='max-h-[45%] w-auto mx-auto'
-              priority
-            />
-            <div className='flex place-content-center self-stretch ml-10 -mt-4'>
+            <ImagePlaceholder className='h-40' />
+            <div className='flex place-content-center self-stretch ml-10'>
               <ul className='list-none pl-0 flex flex-col items-baseline mx-auto pr-4 text-sm/[1.2rem] tracking-[0.007em] antialiased text-pretty whitespace-normal text-[var(--color-foreground)] opacity-80 pb-1.5'>
                 {bulletPoints.map((line, index) => {
                   return (
@@ -182,7 +158,7 @@ export const ProjectModal: React.FC<{
           </DialogHeader>
           <DialogFooter className='flex flex-col'>
             <div className='flex flex-row gap-4 p-1.5'>
-              {dialogCtaData?.map((cta, index) => {
+              {dialogCtaData.map((cta, index) => {
                 const isDisabled =
                   dialogTitle === 'Dev Portfolio' && cta.name === 'See it Live';
 

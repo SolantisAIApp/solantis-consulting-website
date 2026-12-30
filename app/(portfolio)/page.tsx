@@ -26,9 +26,9 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from '@/ui/Carousel/carousel';
-import { Prisma } from '@prisma/client';
-import { ProjectModal, CtaData } from '@/components/Modal/modal';
+import { ProjectModal } from '@/components/Modal/modal';
 import { FlipCard, FlipCardProps } from '@/ui/FlipCard/flip-card';
+import { ImagePlaceholder } from '@/ui/ImagePlaceholder/image-placeholder';
 
 const HomePage = async () => {
   const aboutContent = await getAboutContent();
@@ -115,7 +115,7 @@ const HomePage = async () => {
             >
               <Image
                 alt='avatar of the developer'
-                src={item.imageUrl ?? '/avatar-blue.png'}
+                src={item.imageUrl}
                 height={512}
                 width={512}
                 className='md:mt-4'
@@ -182,15 +182,7 @@ const HomePage = async () => {
 
                       <CardContent className='p-1 md:row-start-2 md:col-span-2 md:grid md:grid-cols-[30%_70%] md:justify-center md:items-center md:gap-x-4'>
                         <CardItemAnimationWrapper animate='scaleDown'>
-                          <Image
-                            src={service.imageUrl ?? '/service_fallback.webp'}
-                            alt={
-                              service.imageAlt ??
-                              'geometric shape associated with service'
-                            }
-                            height={512}
-                            width={512}
-                          />
+                          <ImagePlaceholder />
                         </CardItemAnimationWrapper>
 
                         <CardItemAnimationWrapper animate='floatUp'>
@@ -221,16 +213,12 @@ const HomePage = async () => {
                         <CardItemAnimationWrapper animate='scaleUp'>
                           <div className='md:hidden pt-5'>
                             <SmallCTAButton>
-                              <Link href={service.ctaLink ?? '/services'}>
-                                {service.cta}
-                              </Link>
+                              <Link href={service.ctaLink}>{service.cta}</Link>
                             </SmallCTAButton>
                           </div>
                           <div className='hidden md:block md:mt-16'>
                             <CTAButton className='!text-lg'>
-                              <Link href={service.ctaLink ?? '/services'}>
-                                {service.cta}
-                              </Link>
+                              <Link href={service.ctaLink}>{service.cta}</Link>
                             </CTAButton>
                           </div>
                         </CardItemAnimationWrapper>
@@ -245,8 +233,7 @@ const HomePage = async () => {
         </AutoplayCarousel>
       </div>
       {projectsContent.map((project) => {
-        const additionalInfo = project.additionalInfo as Prisma.JsonObject;
-        const sectionTitles = additionalInfo.sectionTitle as string[];
+        const sectionTitles = project.additionalInfo.sectionTitle;
         return (
           <div key={project.id} className='w-11/12 mx-auto mt-7 mb-3.5'>
             <Heading
@@ -255,9 +242,9 @@ const HomePage = async () => {
               size='h2Small'
               className='inline !text-left'
             >
-              {Array.isArray(sectionTitles) ? sectionTitles[0] : undefined}
+              {sectionTitles?.[0]}
               <span className='text-[var(--color-muted)] ml-2'>
-                {Array.isArray(sectionTitles) ? sectionTitles[1] : undefined}
+                {sectionTitles?.[1]}
               </span>
             </Heading>
           </div>
@@ -269,15 +256,7 @@ const HomePage = async () => {
             // Create a shallow copy to avoid mutating the original array
             .slice()
             .map((project) => {
-              const additionalInfo =
-                project.additionalInfo as Prisma.JsonObject;
-              const modalData =
-                additionalInfo.projectModal as Prisma.JsonObject;
-              const modalImageData = modalData.modalImage as Prisma.JsonObject;
-              const modalImageUrl = modalImageData.imageUrl as string;
-              const modalImageAlt = modalImageData.imageAlt as string;
-              const modalBulletpoints = modalData.bulletPoints as string[];
-              const modalCtaData = modalData.modalCta as unknown as CtaData;
+              const modalData = project.additionalInfo.projectModal;
 
               return (
                 <CarouselItem
@@ -307,34 +286,20 @@ const HomePage = async () => {
                         className='hidden md:block text-xl !mt-8'
                         style={{ whiteSpace: 'pre-wrap' }}
                       >
-                        {project.description?.replace(/([!?]) /g, '$1\n\n')}
+                        {project.description.replace(/([!?]) /g, '$1\n\n')}
                       </Text>
                     </CardHeader>
                     <CardContent className='md:col-star-2 row-span-2'>
                       <CardItemAnimationWrapper animate='scaleDown'>
-                        <Image
-                          src={project.imageUrl ?? '/project_fallback.webp'}
-                          alt={
-                            project.imageAlt ??
-                            'product resulting from the project'
-                          }
-                          height={512}
-                          width={512}
-                          className='max-h-[40vh] w-auto md:max-h-[60vh] rounded-sm'
-                          priority
-                        />
+                        <ImagePlaceholder />
                       </CardItemAnimationWrapper>
                     </CardContent>
                     <CardFooter className='md:col-start-1 md:row-start-2'>
                       <ProjectModal
                         dialogTitle={project.title}
-                        imageUrl={modalImageUrl}
-                        imageAlt={modalImageAlt}
-                        bulletPoints={modalBulletpoints}
+                        bulletPoints={modalData.bulletPoints}
                         ctaName={project.cta}
-                        dialogCtaData={
-                          Array.isArray(modalCtaData) ? modalCtaData : undefined
-                        }
+                        dialogCtaData={modalData.modalCta}
                       />
                     </CardFooter>
                   </Card>
