@@ -93,7 +93,7 @@ export const FlipCard = React.forwardRef<HTMLDivElement, FlipCardProps>(
           className='w-full h-full relative'
           initial={false}
           animate={{ rotateY: isFlipped ? 180 : 0 }}
-          transition={{ duration: 0.4, animationDuration: 'normal' }}
+          transition={{ duration: 0.4 }}
           onAnimationComplete={handleAnimationComplete}
         >
           <FlipCardFront style={{ backfaceVisibility: 'hidden' }}>

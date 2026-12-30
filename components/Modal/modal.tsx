@@ -25,7 +25,7 @@ import { FooterMenuItem } from '@/ui/MenuItem/menu-item';
 import Text from '@/ui/Text/text';
 import React from 'react';
 
-const MotionMail = motion(Mail);
+const MotionMail = motion.create(Mail);
 
 export const ContactFormModal = () => {
   return (

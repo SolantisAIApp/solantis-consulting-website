@@ -8,7 +8,7 @@ import MenuItem from '@/ui/MenuItem/menu-item';
 import { CTAButton } from '@/ui/Button/cta-button';
 import Link from 'next/link';
 import HamburgerIcon from '@/ui/assets/HamburgerIcon/hamburger-icon';
-import { motion } from 'framer-motion';
+import { motion, Variants } from 'framer-motion';
 import * as DropdownMenuPrimitive from '@radix-ui/react-dropdown-menu';
 import { Heading } from '@/ui/Heading/heading';
 
@@ -19,7 +19,7 @@ const navLinks = [
   { name: 'Contact', href: '/contact', isButton: true },
 ];
 
-const containerVariants = {
+const containerVariants: Variants = {
   hidden: {
     opacity: 1,
     transition: {

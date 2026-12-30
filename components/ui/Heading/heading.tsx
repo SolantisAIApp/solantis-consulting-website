@@ -2,7 +2,7 @@
 
 import { cva, VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
-import { motion, MotionProps } from 'framer-motion';
+import { motion, MotionProps, Variants } from 'framer-motion';
 import React from 'react';
 
 const headingVariants = cva(
@@ -85,7 +85,7 @@ export const Heading: React.FC<HeadingProps> = ({
   return <Component className={combinedClasses}>{children}</Component>;
 };
 
-const childVariants = {
+const childVariants: Variants = {
   hidden: {
     opacity: 0,
     y: 100,
@@ -114,7 +114,7 @@ export const MotionHeading: React.FC<HeadingProps & MotionProps> = ({
   const variantClasses = headingVariants({ size, color });
   const combinedClasses = cn(variantClasses);
 
-  const Component = motion(as);
+  const Component = motion[as];
 
   return (
     <Component className={`w-full ${combinedClasses}`} {...props}>

@@ -29,7 +29,7 @@ export const CTAButtonAnimation = {
       stiffness: 100,
     },
   },
-};
+} as const;
 
 export const cancelButtonAnimation = {
   whileTap: {
@@ -47,4 +47,4 @@ export const cancelButtonAnimation = {
       stiffness: 100,
     },
   },
-};
+} as const;
