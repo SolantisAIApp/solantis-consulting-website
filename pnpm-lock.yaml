@@ -76,7 +76,7 @@ dependencies:
     version: 5.0.6
   next:
     specifier: 14.2.35
-    version: 14.2.35(@babel/core@7.23.9)(react-dom@18.2.0)(react@18.2.0)
+    version: 14.2.35(@babel/core@7.23.9)(@playwright/test@1.66.1)(react-dom@18.2.0)(react@18.2.0)
   next-themes:
     specifier: ^0.2.1
     version: 0.2.1(next@14.2.35)(react-dom@18.2.0)(react@18.2.0)
@@ -109,6 +109,9 @@ dependencies:
     version: 3.22.4
 
 devDependencies:
+  '@playwright/test':
+    specifier: ^1.66.1
+    version: 1.66.1
   '@storybook/addon-essentials':
     specifier: ^8.0.0
     version: 8.0.0(@types/react@18.2.55)(react-dom@18.2.0)(react@18.2.0)
@@ -2096,7 +2099,7 @@ packages:
       next: ^13.0.0 || ^14.0.0
       react: ^18.2.0
     dependencies:
-      next: 14.2.35(@babel/core@7.23.9)(react-dom@18.2.0)(react@18.2.0)
+      next: 14.2.35(@babel/core@7.23.9)(@playwright/test@1.66.1)(react-dom@18.2.0)(react@18.2.0)
       react: 18.2.0
       third-party-capital: 1.0.20
     dev: false
@@ -2370,6 +2373,13 @@ packages:
     engines: {node: '>=14'}
     requiresBuild: true
     optional: true
+
+  /@playwright/test@1.66.1:
+    resolution: {integrity: sha512-JDVkFvGJAOGyod8pCw6ts/Xz/IWaL0zo9VFLMRwZhrHocq2jEohmLJo1urZBTISHj2OGodaJX9y+O5Jpi85TgA==}
+    engines: {node: '>=20'}
+    hasBin: true
+    dependencies:
+      playwright: 1.66.1
 
   /@pmmmwh/react-refresh-webpack-plugin@0.5.11(react-refresh@0.14.0)(webpack@5.93.0):
     resolution: {integrity: sha512-7j/6vdTym0+qZ6u4XbSAxrWBGYSdCfTzySkj7WAFgDLmSyWlOrWvpyzxlFh5jtw9dn0oL/jtW+06XfFiisN3JQ==}
@@ -4353,7 +4363,7 @@ packages:
       fs-extra: 11.2.0
       image-size: 1.1.1
       loader-utils: 3.2.1
-      next: 14.2.35(@babel/core@7.23.9)(react-dom@18.2.0)(react@18.2.0)
+      next: 14.2.35(@babel/core@7.23.9)(@playwright/test@1.66.1)(react-dom@18.2.0)(react@18.2.0)
       node-polyfill-webpack-plugin: 2.0.1(webpack@5.93.0)
       pnp-webpack-plugin: 1.7.0(typescript@5.3.3)
       postcss: 8.4.35
@@ -5349,7 +5359,7 @@ packages:
       vue-router:
         optional: true
     dependencies:
-      next: 14.2.35(@babel/core@7.23.9)(react-dom@18.2.0)(react@18.2.0)
+      next: 14.2.35(@babel/core@7.23.9)(@playwright/test@1.66.1)(react-dom@18.2.0)(react@18.2.0)
       react: 18.2.0
     dev: false
 
@@ -9676,12 +9686,12 @@ packages:
       react: '*'
       react-dom: '*'
     dependencies:
-      next: 14.2.35(@babel/core@7.23.9)(react-dom@18.2.0)(react@18.2.0)
+      next: 14.2.35(@babel/core@7.23.9)(@playwright/test@1.66.1)(react-dom@18.2.0)(react@18.2.0)
       react: 18.2.0
       react-dom: 18.2.0(react@18.2.0)
     dev: false
 
-  /next@14.2.35(@babel/core@7.23.9)(react-dom@18.2.0)(react@18.2.0):
+  /next@14.2.35(@babel/core@7.23.9)(@playwright/test@1.66.1)(react-dom@18.2.0)(react@18.2.0):
     resolution: {integrity: sha512-KhYd2Hjt/O1/1aZVX3dCwGXM1QmOV4eNM2UTacK5gipDdPN/oHHK/4oVGy7X8GMfPMsUTUEmGlsy0EY1YGAkig==}
     engines: {node: '>=18.17.0'}
     hasBin: true
@@ -9700,6 +9710,7 @@ packages:
         optional: true
     dependencies:
       '@next/env': 14.2.35
+      '@playwright/test': 1.66.1
       '@swc/helpers': 0.5.5
       busboy: 1.6.0
       caniuse-lite: 1.0.30001651
@@ -10280,6 +10291,18 @@ packages:
     dependencies:
       find-up: 6.3.0
     dev: true
+
+  /playwright-core@1.66.1:
+    resolution: {integrity: sha512-lP5efAl+gYWinAxY57w9Nmrx84KG5xTxwNkMp+wygEFVXHLLjSIoVqRqW0DgJlLcTdr4qOKjyiyMb3tLHxJBAg==}
+    engines: {node: '>=20'}
+    hasBin: true
+
+  /playwright@1.66.1:
+    resolution: {integrity: sha512-dc9JMi1mUPTn0lNKkxLZQBFbFV3pU2xJjjCKx6mNi20ipII36WjWGsf+Yh/J7HrL5dxl4QtR3G892K/FLabMPw==}
+    engines: {node: '>=20'}
+    hasBin: true
+    dependencies:
+      playwright-core: 1.66.1
 
   /pnp-webpack-plugin@1.7.0(typescript@5.3.3):
     resolution: {integrity: sha512-2Rb3vm+EXble/sMXNSu6eoBx8e79gKqhNq9F5ZWW6ERNCTE/Q0wQNne5541tE5vKjfM8hpNCYL+LGc1YTfI0dg==}

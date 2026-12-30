@@ -12,7 +12,8 @@ Next.js with pnpm on Node 26. Claude may install packages without asking.
 - Install: `pnpm install`
 - Run locally: `pnpm dev`
 - Build: `pnpm build`
-- Test everything: `pnpm test` (Playwright in a real browser, against a production build)
+- Test everything: `pnpm test` (Playwright in a real browser, on the development server, because a
+  production build needs the database)
 - Test one: `pnpm exec playwright test <file> -g "<test name>"`
 - Lint: `pnpm lint`
 - Format: `pnpm format`. Check only: `pnpm format:check`
@@ -47,6 +48,8 @@ Next.js with pnpm on Node 26. Claude may install packages without asking.
 
 ## Tests
 
+- Keep tests lean. Each release adds one plan-scope test, not five. This overrides the number in
+  the global rules, everywhere they name it.
 - Plan-scope tests live in `tests/`.
 - Test datasets: none. The tests read the pages the site serves.
 
