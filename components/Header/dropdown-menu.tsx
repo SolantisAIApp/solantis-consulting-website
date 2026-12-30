@@ -53,7 +53,7 @@ const NavigationBar = () => {
 
   return (
     <nav
-      className={`flex items-center justify-around bg-[#e5e4e2]/90 dark:bg-[#1c2022]/90 ${navBarOverlayClass}`}
+      className={`flex items-center justify-around bg-[color-mix(in_srgb,var(--color-background)_90%,transparent)] ${navBarOverlayClass}`}
     >
       <div className={`small-shadow ${navContentClass}`}>
         <div className='md:hidden flex place-content-center'>
@@ -62,7 +62,7 @@ const NavigationBar = () => {
         <div className='hidden md:flex place-content-center'>
           <LogoIconLarge />
           <Heading as='h2' color='default' size='h2Tiny'>
-            Alex Hosp
+            Alex Hepburn
           </Heading>
         </div>
       </div>

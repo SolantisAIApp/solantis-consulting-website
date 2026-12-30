@@ -7,11 +7,11 @@ import { Metadata } from 'next';
 
 // Define metadata for page
 export const metadata: Metadata = {
-  title: 'Alex Hosp - Projects',
+  title: 'Alex Hepburn - Projects',
   description:
     'Discover Alex&#39;s latest projects and contributions on GitHub.',
   keywords: [
-    'Alex Hosp',
+    'Alex Hepburn',
     'Projects',
     'GitHub',
     'Web Development',

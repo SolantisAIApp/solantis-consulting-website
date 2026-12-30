@@ -18,11 +18,11 @@ import { Metadata } from 'next';
 
 // Define metadata for this page
 export const metadata: Metadata = {
-  title: 'Alex Hosp - Services',
+  title: 'Alex Hepburn - Services',
   description:
-    'Explore the services provided by Alex Hosp, including data insights, machine learning solutions, web app development, prototyping, and consultation.',
+    'Explore the services provided by Alex Hepburn, including data insights, machine learning solutions, web app development, prototyping, and consultation.',
   keywords: [
-    'Alex Hosp',
+    'Alex Hepburn',
     'Services',
     'Data Insights',
     'Machine Learning Solutions',
@@ -134,7 +134,7 @@ const ServicesPage = async () => {
                     <Text
                       as='p'
                       size='small'
-                      textColor='muted'
+                      textColor='default'
                       className='leading-6 md:hidden'
                     >
                       {service.description}
@@ -142,7 +142,7 @@ const ServicesPage = async () => {
                     <Text
                       as='p'
                       size='large'
-                      textColor='muted'
+                      textColor='default'
                       className='hidden md:flex'
                     >
                       {service.description}

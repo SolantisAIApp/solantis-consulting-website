@@ -84,7 +84,7 @@ const HomePage = async () => {
           </div>
           <div className='grid gap-5 grid-cols-2 grid-rows-1 mt-12 mx-auto max-w-xs md:max-w-full md:hidden'>
             <SmallCTAButton>
-              <Link href='/about'>My Focus</Link>
+              <Link href='/about'>About Me</Link>
             </SmallCTAButton>
             <SmallCTAButton>
               <Link href='/services'>My Services</Link>
@@ -92,7 +92,7 @@ const HomePage = async () => {
           </div>
           <div className='hidden md:grid gap-12 grid-cols-2 grid-rows-1 mt-12 md:mt-20 lg:max-w-sm lg:m-auto lg:mt-12 lg:mb-6'>
             <CTAButton className='!font-bold'>
-              <Link href='/about'>My Focus</Link>
+              <Link href='/about'>About Me</Link>
             </CTAButton>
             <CTAButton className='!font-bold'>
               <Link href='/services'>My Services</Link>
@@ -107,7 +107,7 @@ const HomePage = async () => {
             edge='sharp'
             width='full'
             color='solidDetail'
-            className='pt-0 lg:grid lg:gap-x-5 md:max-w-[90%] md:mx-auto md:mb-8 md:mt-24'
+            className='pt-0 lg:grid lg:grid-cols-[auto_1fr] lg:gap-x-5 md:max-w-[90%] md:mx-auto md:mb-8 md:mt-24'
           >
             <CardItemAnimationWrapper
               animate='scaleDown'
@@ -131,7 +131,7 @@ const HomePage = async () => {
                   size='large'
                   textColor='default'
                   style={{ whiteSpace: 'pre-wrap' }}
-                  className='pt-4 md:text-xl/8 tracking-wide lg:pt-12'
+                  className='pt-4 md:text-xl/8 tracking-wide lg:pt-12 !text-left max-w-prose mx-auto'
                 >
                   {item.shortDescription.replace(/\. /g, '.\n\n')}
                 </Text>
@@ -172,7 +172,7 @@ const HomePage = async () => {
                     <Card
                       edge='sharp'
                       color='solidPrimary'
-                      className='pb-0 pt-0 md:p-6 md:grid md:grid-rows-3 md:grid-cols-[30%_70%] md:max-h-[60vh]'
+                      className='pb-0 pt-0 md:p-6 md:grid md:grid-rows-[auto_1fr_auto] md:grid-cols-[30%_70%] md:min-h-[60vh]'
                     >
                       <CardHeader className='md:row-start-1 md:col-start-2'>
                         <CardItemAnimationWrapper animate='fadeIn'>
@@ -195,12 +195,22 @@ const HomePage = async () => {
 
                         <CardItemAnimationWrapper animate='floatUp'>
                           <div className='md:hidden pt-1'>
-                            <Text as='p' size='small' textColor='default'>
+                            <Text
+                              as='p'
+                              size='small'
+                              textColor='default'
+                              className='!text-left'
+                            >
                               {formatBoldText(service.shortDescription)}
                             </Text>
                           </div>
                           <div className='hidden md:block p-4'>
-                            <Text as='p' size='large' textColor='muted'>
+                            <Text
+                              as='p'
+                              size='large'
+                              textColor='default'
+                              className='!text-left'
+                            >
                               {formatBoldText(service.shortDescription)}
                             </Text>
                           </div>
@@ -246,7 +256,7 @@ const HomePage = async () => {
               className='inline !text-left'
             >
               {Array.isArray(sectionTitles) ? sectionTitles[0] : undefined}
-              <span className='text-[var(--color-primary)] ml-2'>
+              <span className='text-[var(--color-muted)] ml-2'>
                 {Array.isArray(sectionTitles) ? sectionTitles[1] : undefined}
               </span>
             </Heading>

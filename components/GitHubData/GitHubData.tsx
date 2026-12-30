@@ -79,7 +79,7 @@ export const GitHubData = async () => {
           >
             Explore my Code and Projects on GitHub!
           </Text>
-          <Link href='https://github.com/alexhosp'>
+          <Link href='https://github.com/alexahepburn'>
             <SmallCTAButton>
               <GitHubIcon className='!h-4' />
               Code

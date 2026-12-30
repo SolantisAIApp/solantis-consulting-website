@@ -10,7 +10,7 @@ const GitHubIcon = ({ className }: { className?: string }) => {
       className={className}
     >
       <a
-        href='https://github.com/alexhosp'
+        href='https://github.com/alexahepburn'
         target='_blank'
         rel='noopener noreferrer'
         className='no-underline focus:outline-none inline-flex items-center'
@@ -41,7 +41,7 @@ export const LargeGitHubIcon = () => {
   return (
     <MotionButton variant='ghost' size='iconLarge' {...iconAnimation}>
       <a
-        href='https://github.com/alexhosp'
+        href='https://github.com/alexahepburn'
         target='_blank'
         rel='noopener noreferrer'
         className='no-underline focus:outline-none inline-flex items-center'

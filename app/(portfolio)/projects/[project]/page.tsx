@@ -276,7 +276,7 @@ const ProjectCaseStudyPage = async ({
                 href={
                   caseStudy.gitHubLink
                     ? caseStudy.gitHubLink
-                    : 'https://github.com/alexhosp/alexhosp'
+                    : 'https://github.com/alexahepburn'
                 }
               >
                 <SmallCTAButton className='text-xs bg-[var(--color-accent-active)] md:text-xl'>

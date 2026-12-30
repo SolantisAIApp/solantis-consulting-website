@@ -4,15 +4,15 @@ import { MotionButton } from '@/ui/Button/button';
 import { iconAnimation } from '@/ui/util/animation';
 
 export const ModeToggle = () => {
-  const { setTheme, theme: currentTheme } = useTheme();
+  const { setTheme, resolvedTheme: currentTheme } = useTheme();
 
   const toggleTheme = () => {
     const newTheme = currentTheme === 'light' ? 'dark' : 'light';
     setTheme(newTheme);
   };
 
-  const Icon = currentTheme === 'light' ? Moon : Sun;
-
+  // Both icons render on the server and in the browser; CSS shows the right one,
+  // so the server HTML matches the first browser render whatever the theme.
   return (
     <MotionButton
       variant='ghost'
@@ -20,7 +20,8 @@ export const ModeToggle = () => {
       onClick={toggleTheme}
       {...iconAnimation}
     >
-      <Icon className='h-[1.2rem] w-[1.2rem] transition-colors' />
+      <Moon className='h-[1.2rem] w-[1.2rem] transition-colors dark:hidden' />
+      <Sun className='h-[1.2rem] w-[1.2rem] transition-colors hidden dark:block' />
       <span className='sr-only'>Toggle theme</span>
     </MotionButton>
   );

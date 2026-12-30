@@ -24,12 +24,12 @@ const Footer = () => {
               </div>
               <div className='md:hidden flex lg:flex place-content-center'>
                 <Heading as='h2' color='default' size='h2Tiny'>
-                  Alex Hosp
+                  Alex Hepburn
                 </Heading>
               </div>
               <div className='md:flex hidden lg:hidden items-center'>
                 <Text as='p' color='default' size='small' textColor='default'>
-                  Alex Hosp
+                  Alex Hepburn
                 </Text>
               </div>
             </div>
@@ -52,7 +52,7 @@ const Footer = () => {
                 <li className='mb-4 flex place-content-center'>
                   <FooterMenuItem>
                     <a
-                      href='/cv_alexandra_hosp.pdf'
+                      href='/alexandra-hepburn-data-ai-engineer-cv.pdf'
                       target='_blank'
                       rel='noopener noreferrer'
                       download
@@ -72,15 +72,7 @@ const Footer = () => {
           <hr className='my-6 border-[var(--color-primary)] sm:mx-auto lg:my-8' />
           <div className='flex flex-col items-center text-center pb-1.5'>
             <Text as='p' textColor='default' size='small'>
-              © 2024 Alex Hosp
-              <br />
-              <a
-                className='underline decoration-[var(--color-foreground)] decoration-from-font'
-                rel='license'
-                href='http://creativecommons.org/licenses/by/4.0/'
-              >
-                CC 4.0 International License
-              </a>
+              © 2026 Alex Hepburn
             </Text>
           </div>
         </div>

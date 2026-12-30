@@ -7,22 +7,17 @@ import {
 import { RootLayout } from '@/ui/Layout/root-layout';
 import NavigationBar from '@/components/Header/dropdown-menu';
 import Footer from '@/components/Footer/footer';
-import dynamic from 'next/dynamic';
+import ThemeProvider from '@/components/ThemeProvider/theme-provider';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { GoogleTagManager } from '@next/third-parties/google';
 import { WebVitals } from '@/components/analytics/web-vitals';
 
-const ThemeProvider = dynamic(
-  () => import('@/components/ThemeProvider/theme-provider'),
-  { ssr: false },
-);
-
 // this will be shown on Google!
 export const metadata: Metadata = {
-  title: 'Alex Hosp',
+  title: 'Alex Hepburn',
   description: 'Scalable web apps and data solutions that drive growth.',
   generator: 'Next.js',
-  applicationName: 'Portfolio Alex Hosp',
+  applicationName: 'Portfolio Alex Hepburn',
   keywords: [
     'Web Applications',
     'Python',
@@ -39,9 +34,9 @@ export const metadata: Metadata = {
     'Next.js',
     'Developer',
   ],
-  authors: [{ name: 'Alex Hosp' }],
-  creator: 'Alex Hosp',
-  publisher: 'Alex Hosp Dev',
+  authors: [{ name: 'Alex Hepburn' }],
+  creator: 'Alex Hepburn',
+  publisher: 'Alex Hepburn Dev',
   verification: { google: 'Kl1n8I2btHpdH8iBHrYhb8497J_1kfnWMgVNGOs4Jyc' },
 };
 
@@ -63,7 +58,11 @@ const Layout = ({
   children: React.ReactNode;
 }>) => {
   return (
-    <html lang='en' className={`${spaceGrotesk.variable} ${openSans.variable}`}>
+    <html
+      lang='en'
+      className={`${spaceGrotesk.variable} ${openSans.variable}`}
+      suppressHydrationWarning
+    >
       <GoogleTagManager gtmId='GTM-KLTDTBZ8' />
       <body className='bg-[var(--color-background)]'>
         <ThemeProvider>
