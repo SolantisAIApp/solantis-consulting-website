@@ -17,7 +17,7 @@ const labelVariants = cva(
         labelInside: 'font-light text-[var(--color-highlight)]',
       },
     },
-  }
+  },
 );
 
 interface LabelProps

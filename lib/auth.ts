@@ -35,9 +35,10 @@ const allowedFileTypes: Record<AllowedMimeType, number> = {
       const fileSizeLimit = allowedFileTypes[file.type as AllowedMimeType];
       if (file.size > fileSizeLimit) {
         const sizeLimitMB = fileSizeLimit / (1024 * 1024);
+        const fileKind = fileType.split('/')[1].toUpperCase();
         ctx.addIssue({
           code: 'custom',
-          message: `${fileType.split('/')[1].toUpperCase()} files can be no larger than ${sizeLimitMB}MB.`,
+          message: `${fileKind} files can be no larger than ${sizeLimitMB}MB.`,
         });
       }
       return true;

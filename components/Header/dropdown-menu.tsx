@@ -79,7 +79,7 @@ const NavigationBar = () => {
             <Link key={link.name} href={link.href}>
               <MenuItem>{link.name}</MenuItem>
             </Link>
-          )
+          ),
         )}
       </div>
 

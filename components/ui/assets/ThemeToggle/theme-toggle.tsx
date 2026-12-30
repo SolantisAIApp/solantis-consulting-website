@@ -11,8 +11,9 @@ export const ModeToggle = () => {
     setTheme(newTheme);
   };
 
-  // Both icons render on the server and in the browser; CSS shows the right one,
-  // so the server HTML matches the first browser render whatever the theme.
+  // Both icons render on the server and in the browser; CSS shows the right
+  // one, so the server HTML matches the first browser render whatever the
+  // theme.
   return (
     <MotionButton
       variant='ghost'

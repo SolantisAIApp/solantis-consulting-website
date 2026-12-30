@@ -1,6 +1,7 @@
 'use server';
 
-// handling of the file needs to be adjusted and evaluated, submission throws an error in production: ReferenceError: File is not defined
+// handling of the file needs to be adjusted and evaluated, submission throws
+// an error in production: ReferenceError: File is not defined
 
 import { ServerContactFormSchema /*  AllowedMimeType  */ } from '@/lib/auth';
 /* import { validateExtension, sanitizeFilename } from '@/lib/auth'; */
@@ -48,7 +49,9 @@ const validateFormData = async (
     if (error instanceof z.ZodError) {
       return {
         success: false,
-        errors: error.errors.map((e) => `${e.path.join('.')} : ${e.message}`),
+        errors: error.errors.map(
+          (issue) => `${issue.path.join('.')} : ${issue.message}`,
+        ),
       };
     } else {
       // Handle other unexpected errors
@@ -117,8 +120,10 @@ const formatAndStoreFile = async (file: File, uniqueId: string) => {
   }
 }; */
 
-// add error handling for all possible validation errors, upload errors and database write errors
-// errors are thrown in the functions called and need to be caught and handled here
+// add error handling for all possible validation errors, upload errors and
+// database write errors
+// errors are thrown in the functions called and need to be caught and handled
+// here
 
 /* eslint-disable-next-line */
 export const createPotentialCustomer = async (formData: FormData) => {

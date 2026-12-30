@@ -7,6 +7,7 @@
     "prettier",
     "plugin:storybook/recommended"
   ],
+  "ignorePatterns": ["next-env.d.ts", "design/"],
   "parser": "@typescript-eslint/parser",
   "parserOptions": {
     "ecmaVersion": "latest",
@@ -16,9 +17,7 @@
     },
     "project": "./tsconfig.json"
   },
-  "plugins": [
-    "@typescript-eslint"
-  ],
+  "plugins": ["@typescript-eslint"],
   "rules": {
     "semi": "warn",
     "quotes": [
@@ -28,6 +27,19 @@
         "allowTemplateLiterals": true
       }
     ],
-    "require-jsdoc": "off"
+    "require-jsdoc": "off",
+    "max-len": [
+      "error",
+      {
+        "code": 80,
+        "ignoreUrls": true,
+        "ignoreStrings": true,
+        "ignoreTemplateLiterals": true
+      }
+    ],
+    "id-length": [
+      "error",
+      { "min": 3, "properties": "never", "exceptions": ["_", "id", "as", "cn"] }
+    ]
   }
 }

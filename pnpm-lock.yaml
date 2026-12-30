@@ -175,6 +175,9 @@ devDependencies:
   postcss:
     specifier: ^8.4.35
     version: 8.4.35
+  prettier:
+    specifier: ^3
+    version: 3.2.5
   prisma:
     specifier: ^5.18.0
     version: 5.18.0

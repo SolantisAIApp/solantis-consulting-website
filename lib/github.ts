@@ -22,15 +22,15 @@ export const fetchCommits = async (months = 4) => {
         continue;
       }
 
-      for (let i = 0; i < months; i++) {
+      for (let monthsAgo = 0; monthsAgo < months; monthsAgo++) {
         const startOfMonth = new Date(
           today.getFullYear(),
-          today.getMonth() - i,
+          today.getMonth() - monthsAgo,
           1,
         );
         const endOfMonth = new Date(
           today.getFullYear(),
-          today.getMonth() - i + 1,
+          today.getMonth() - monthsAgo + 1,
           0,
         );
 
@@ -45,7 +45,7 @@ export const fetchCommits = async (months = 4) => {
             },
           );
 
-          monthlyCommits[i] += commits.length;
+          monthlyCommits[monthsAgo] += commits.length;
           totalCommits += commits.length;
         } catch (error) {
           if (error instanceof Error) {

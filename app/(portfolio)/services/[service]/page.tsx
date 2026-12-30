@@ -14,7 +14,8 @@ import {
 const ServicePage = async ({ params }: { params: { service: string } }) => {
   const services = await getServicesContent();
 
-  // Normalize the URL parameter to match the title format expected in the services data
+  // Normalize the URL parameter to match the title format expected in the
+  // services data
   const normalizedParam = params.service.replace(/_/g, ' ');
 
   const normalizedParamCapitalized = normalizedParam
@@ -33,7 +34,8 @@ const ServicePage = async ({ params }: { params: { service: string } }) => {
 
   // Check if a service was found
   if (!serviceToDisplay) {
-    return <div>Service not found.</div>; // Display this if no matching service is found
+    // Display this if no matching service is found
+    return <div>Service not found.</div>;
   }
 
   return (

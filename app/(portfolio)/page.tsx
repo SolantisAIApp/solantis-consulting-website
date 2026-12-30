@@ -162,7 +162,7 @@ const HomePage = async () => {
         >
           <CarouselContent>
             {[...servicesContent]
-              .sort((a, b) => a.id - b.id)
+              .sort((first, second) => first.id - second.id)
               .map((service) => {
                 return (
                   <CarouselItem
@@ -266,7 +266,8 @@ const HomePage = async () => {
       <Carousel className='p-0'>
         <CarouselContent className='m-auto flex justify-start'>
           {projectsContent
-            .slice() // Create a shallow copy to avoid mutating the original array
+            // Create a shallow copy to avoid mutating the original array
+            .slice()
             .map((project) => {
               const additionalInfo =
                 project.additionalInfo as Prisma.JsonObject;
@@ -358,7 +359,7 @@ const HomePage = async () => {
       <Card color='solidPrimary' edge='rounded' className='mx-auto max-w[90vw]'>
         <div className='w-full grid grid-cols-1 grid-rows-4 gap-y-4 md:gap-x-7 md:gap-y-7 md:grid-cols-2 md:grid-rows-2'>
           {[...faqContent]
-            .sort((a, b) => a.id - b.id)
+            .sort((first, second) => first.id - second.id)
             .map((item, index) => {
               const frontContent = {
                 title: item.title,

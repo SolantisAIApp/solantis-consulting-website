@@ -78,11 +78,12 @@ const ServicesPage = async () => {
       </div>
       <div className='grid grid-cols-1 gap-y-4 p-6 lg:grid-cols-12 mx-auto md:px-8 lg:px-16 lg:gap-x-6 lg:items-center'>
         {servicesContent
-          .filter((service) => service.additionalInfo !== null) // Filter services with additionalInfo
-          .sort((a, b) => {
+          // Filter services with additionalInfo
+          .filter((service) => service.additionalInfo !== null)
+          .sort((first, second) => {
             // Sort these filtered services
-            const indexA = (a.additionalInfo as Prisma.JsonObject).index;
-            const indexB = (b.additionalInfo as Prisma.JsonObject).index;
+            const indexA = (first.additionalInfo as Prisma.JsonObject).index;
+            const indexB = (second.additionalInfo as Prisma.JsonObject).index;
 
             const numIndexA = typeof indexA === 'number' ? indexA : 0;
             const numIndexB = typeof indexB === 'number' ? indexB : 0;
