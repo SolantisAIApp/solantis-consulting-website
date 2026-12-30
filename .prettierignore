@@ -3,6 +3,8 @@ pnpm-lock.yaml
 .next/
 .vercel/
 next-env.d.ts
+studio/dist/
+studio/.sanity/
 
 # the design reference stays as it was approved
 design/

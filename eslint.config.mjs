@@ -5,7 +5,14 @@ import prettier from 'eslint-config-prettier/flat';
 import tseslint from 'typescript-eslint';
 
 export default defineConfig([
-  globalIgnores(['.next/', 'next-env.d.ts', 'design/', '**/*.{js,mjs,cjs}']),
+  globalIgnores([
+    '.next/',
+    'studio/dist/',
+    'studio/.sanity/',
+    'next-env.d.ts',
+    'design/',
+    '**/*.{js,mjs,cjs}',
+  ]),
   ...nextVitals,
   ...tseslint.configs.strictTypeChecked,
   ...tseslint.configs.stylisticTypeChecked,
