@@ -7,7 +7,7 @@ import { MotionButton } from '@/ui/Button/button';
 import { CTAButtonAnimation } from '@/ui/util/animation';
 import Link from 'next/link';
 import { SmallCTAButton } from '../ui/Button/cta-button';
-import GitHubIcon from '@/ui/assets/GitHubIcon/gh-icon';
+import { GitHubLogoIcon } from '@radix-ui/react-icons';
 import Text from '@/ui/Text/text';
 
 export const GitHubData = async () => {
@@ -81,7 +81,9 @@ export const GitHubData = async () => {
           </Text>
           <Link href='https://github.com/alexahepburn'>
             <SmallCTAButton>
-              <GitHubIcon className='!h-4' />
+              <span className='inline-flex h-4 w-11 items-center justify-center'>
+                <GitHubLogoIcon className='h-[1.2rem] w-[1.2rem] text-[var(--color-icon)]' />
+              </span>
               Code
             </SmallCTAButton>
           </Link>
