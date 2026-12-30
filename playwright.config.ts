@@ -1,6 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 
-const PORT = 3100;
+const PORT = '3100';
 const BASE_URL = `http://localhost:${PORT}`;
 
 export default defineConfig({
@@ -12,11 +12,12 @@ export default defineConfig({
     baseURL: BASE_URL,
     trace: 'retain-on-failure',
   },
-  // the development server, because a production build reads the database
+  // a production build, which is what visitors get, without a database address
   webServer: {
-    command: `pnpm dev --port ${PORT}`,
+    command: `pnpm build && pnpm start --port ${PORT}`,
+    env: { DATABASE_URL: '' },
     url: `${BASE_URL}/contact`,
     reuseExistingServer: false,
-    timeout: 120_000,
+    timeout: 240_000,
   },
 });

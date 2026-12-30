@@ -12,7 +12,8 @@ import {
 import { CardItemAnimationWrapper } from '@/ui/util/animation-wrapper';
 import { SmallCTAButton, CTAButton } from '@/ui/Button/cta-button';
 import Link from 'next/link';
-import Image from 'next/image';
+import { ImagePlaceholder } from '@/ui/ImagePlaceholder/image-placeholder';
+import { ProjectLink } from '@/lib/site-texts';
 
 import { Mail } from 'lucide-react';
 import { Card } from '@/ui/Card/card';
@@ -24,7 +25,7 @@ import { FooterMenuItem } from '@/ui/MenuItem/menu-item';
 import Text from '@/ui/Text/text';
 import React from 'react';
 
-const MotionMail = motion(Mail);
+const MotionMail = motion.create(Mail);
 
 export const ContactFormModal = () => {
   return (
@@ -42,7 +43,7 @@ export const ContactFormModal = () => {
             color='gradientPrimary'
             edge='rounded'
             width='full'
-            className='backdrop-blur-lg sm:max-w-screen w-[22rem] md:w-full'
+            className='backdrop-blur-lg w-88 md:w-full'
           >
             <DialogHeader>
               <DialogTitle>Let&#39;s join Forces!</DialogTitle>
@@ -72,7 +73,7 @@ export const PrivacyPolicyModal = () => {
             color='solidPrimary'
             edge='rounded'
             width='full'
-            className='backdrop-blur-lg sm:max-w-screen'
+            className='backdrop-blur-lg'
           >
             <DialogHeader>
               <DialogTitle>Privacy Policy</DialogTitle>
@@ -115,28 +116,12 @@ export const PrivacyPolicyModal = () => {
   );
 };
 
-interface Cta {
-  name: string;
-  link: string | null;
-}
-
-export type CtaData = Cta[] | undefined;
-
 export const ProjectModal: React.FC<{
   dialogTitle: string;
   bulletPoints: string[];
-  ctaName: string | null;
-  imageUrl: string;
-  imageAlt: string;
-  dialogCtaData: CtaData;
-}> = ({
-  dialogTitle,
-  bulletPoints,
-  ctaName,
-  imageUrl,
-  imageAlt,
-  dialogCtaData,
-}) => {
+  ctaName: string;
+  dialogCtaData: ProjectLink[];
+}> = ({ dialogTitle, bulletPoints, ctaName, dialogCtaData }) => {
   return (
     <Dialog>
       <DialogTrigger asChild>
@@ -145,7 +130,7 @@ export const ProjectModal: React.FC<{
             <SmallCTAButton>{ctaName}</SmallCTAButton>
           </div>
           <div className='hidden md:block'>
-            <CTAButton className='!text-lg'>{ctaName}</CTAButton>
+            <CTAButton className='text-lg!'>{ctaName}</CTAButton>
           </div>
         </CardItemAnimationWrapper>
       </DialogTrigger>
@@ -157,18 +142,9 @@ export const ProjectModal: React.FC<{
         >
           <DialogHeader>
             <DialogTitle className='self-stretch'>{dialogTitle}</DialogTitle>
-            <Image
-              src={imageUrl ? imageUrl : '/project_fallback.webp'}
-              alt={
-                imageAlt ? imageAlt : 'illustration representing the project'
-              }
-              height={512}
-              width={512}
-              className='max-h-[45%] w-auto mx-auto'
-              priority
-            />
-            <div className='flex place-content-center self-stretch ml-10 -mt-4'>
-              <ul className='list-none pl-0 flex flex-col items-baseline mx-auto pr-4 text-sm/[1.2rem] tracking-[0.007em] antialiased text-pretty whitespace-normal text-[var(--color-foreground)] opacity-80 pb-1.5'>
+            <ImagePlaceholder className='h-40' />
+            <div className='flex place-content-center self-stretch ml-10'>
+              <ul className='list-none pl-0 flex flex-col items-baseline mx-auto pr-4 text-sm/[1.2rem] tracking-[0.007em] antialiased text-pretty whitespace-normal text-(--color-foreground) opacity-80 pb-1.5'>
                 {bulletPoints.map((line, index) => {
                   return (
                     <li className='py-1 text-left flex' key={index}>
@@ -182,7 +158,7 @@ export const ProjectModal: React.FC<{
           </DialogHeader>
           <DialogFooter className='flex flex-col'>
             <div className='flex flex-row gap-4 p-1.5'>
-              {dialogCtaData?.map((cta, index) => {
+              {dialogCtaData.map((cta, index) => {
                 const isDisabled =
                   dialogTitle === 'Dev Portfolio' && cta.name === 'See it Live';
 
@@ -197,7 +173,7 @@ export const ProjectModal: React.FC<{
                       )}
                     </SmallCTAButton>
                     {isDisabled && (
-                      <div className='absolute bottom-full mb-2 hidden group-hover:block w-max p-2 bg-[var(--color-detail)] text-[var(--color-foreground)] text-sm rounded-md'>
+                      <div className='absolute bottom-full mb-2 hidden group-hover:block w-max p-2 bg-(--color-detail) text-(--color-foreground) text-sm rounded-md'>
                         {tooltipText}
                       </div>
                     )}
@@ -239,7 +215,7 @@ React.forwardRef<HTMLDivElement, serviceModalData>(
                 <SmallCTAButton>{cta}</SmallCTAButton>
               </div>
               <div className='hidden md:block'>
-                <CTAButton className='!text-lg'>{cta}</CTAButton>
+                <CTAButton className='text-lg!'>{cta}</CTAButton>
               </div>
             </CardItemAnimationWrapper>
           </DialogTrigger>
@@ -252,10 +228,10 @@ React.forwardRef<HTMLDivElement, serviceModalData>(
                     as='h3'
                     color='default'
                     size='h3Small'
-                    className='inline !text-left md:hidden'
+                    className='inline text-left! md:hidden'
                   >
                     {`${title}.`}
-                    <span className='text-[var(--color-muted)] ml-1'>
+                    <span className='text-(--color-muted) ml-1'>
                       Details
                     </span>
                   </Heading>
@@ -263,10 +239,10 @@ React.forwardRef<HTMLDivElement, serviceModalData>(
                     as='h3'
                     color='default'
                     size='h3Default'
-                    className='!text-left hidden md:inline'
+                    className='text-left! hidden md:inline'
                   >
                     {`${title}.`}
-                    <span className='text-[var(--color-muted)] ml-1'>
+                    <span className='text-(--color-muted) ml-1'>
                       Details
                     </span>
                   </Heading>

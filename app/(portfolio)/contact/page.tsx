@@ -3,7 +3,7 @@ import { CardItemAnimationWrapper } from '@/ui/util/animation-wrapper';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/ui/Tabs/tabs';
 import { Card, CardHeader, CardContent } from '@/ui/Card/card';
 import { ContactForm } from '@/components/Form/form';
-import Image from 'next/image';
+import { ImagePlaceholder } from '@/ui/ImagePlaceholder/image-placeholder';
 
 const ContactPage = () => {
   return (
@@ -38,7 +38,7 @@ const ContactPage = () => {
             <Card
               color='gradientGrayDetail'
               edge='rounded'
-              className='text-[var(--color-foreground)] py-2 px-3.5 md:pb-4 md:w-4/5'
+              className='text-(--color-foreground) py-2 px-3.5 md:pb-4 md:w-4/5'
             >
               <ContactForm fullForm />
             </Card>
@@ -47,7 +47,7 @@ const ContactPage = () => {
             <Card
               color='gradientGrayPrimary'
               edge='rounded'
-              className='text-[var(--color-foreground)] py-2 px-3.5 md:pb-4 min-h-3/6'
+              className='text-(--color-foreground) py-2 px-3.5 md:pb-4'
             >
               <CardHeader>
                 <Heading
@@ -60,13 +60,7 @@ const ContactPage = () => {
                 </Heading>
               </CardHeader>
               <CardContent>
-                <Image
-                  src='https://takpdarjgrwxjlffpfkw.supabase.co/storage/v1/object/public/portfolio-media/images/contact/in-progress.png'
-                  alt='matrix code'
-                  width='960'
-                  height='640'
-                  className='md:max-h-[50vh] md:w-auto'
-                />
+                <ImagePlaceholder />
               </CardContent>
             </Card>
           </TabsContent>

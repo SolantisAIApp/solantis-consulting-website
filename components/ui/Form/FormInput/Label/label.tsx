@@ -13,8 +13,8 @@ const labelVariants = cva(
   {
     variants: {
       intent: {
-        labelAbove: 'font-semibold text-[var(--color-foreground)] mx-1 mt-1',
-        labelInside: 'font-light text-[var(--color-highlight)]',
+        labelAbove: 'font-semibold text-(--color-foreground) mx-1 mt-1',
+        labelInside: 'font-light text-(--color-highlight)',
       },
     },
   },
@@ -27,7 +27,7 @@ interface LabelProps
 }
 
 const Label = React.forwardRef<
-  React.ElementRef<typeof LabelPrimitive.Root>,
+  React.ComponentRef<typeof LabelPrimitive.Root>,
   LabelProps
 >(({ className, intent, children, ...props }, ref) => (
   <LabelPrimitive.Root

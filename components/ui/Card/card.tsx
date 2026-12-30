@@ -13,7 +13,7 @@ const cardVariants = cva(
         rounded: 'rounded-lg p-4 medium-shadow',
       },
       width: {
-        full: 'w-full p-8 sm:max-w-screen',
+        full: 'w-full p-8',
         half: 'md:w-1/2',
         twoThirds: 'md:7/12',
         quarter: 'md:3/12',
@@ -24,9 +24,9 @@ const cardVariants = cva(
         gradientGrayPrimary: 'bg-radial-gradient-primary',
         gradientGrayDetail: 'bg-radial-gradient-detail',
         solidPrimary:
-          'bg-[var(--color-primary)] text-[var(--color-foreground)] dark:[--color-foreground:#ffffff]',
-        solidBackground: 'bg-[var(--color-background)]',
-        solidDetail: 'bg-[var(--color-detail)]',
+          'bg-(--color-primary) text-(--color-foreground) dark:[--color-foreground:#ffffff]',
+        solidBackground: 'bg-(--color-background)',
+        solidDetail: 'bg-(--color-detail)',
       },
     },
     defaultVariants: {

@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Solantis Consulting — mockup, Book a call</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" />
-    <link rel="stylesheet" href="../mock.css?v=4" />
-    <script src="../mock.js?v=4"></script>
+    <link rel="stylesheet" href="../mock.css?v=5" />
+    <script src="../mock.js?v=5"></script>
   </head>
   <body data-page="book">
     <div data-part="header"></div>
@@ -27,9 +27,11 @@
               </div>
               <div class="gcard gcard--main g1" data-panel="write" hidden>
                 <h2 class="big">Prefer to write?</h2>
-                <p><a class="link" href="#">Your email address</a></p>
-                <p><a class="link" href="#">A message on LinkedIn</a></p>
-                <div class="ph">Open decision — a short form here, or none in the first version</div>
+                <label class="field">Name <input type="text" name="name" autocomplete="name" /></label>
+                <label class="field">Email <input type="email" name="email" autocomplete="email" /></label>
+                <label class="field">Message <textarea name="message" rows="5"></textarea></label>
+                <p style="padding-top:8px"><button class="btn btn--lg" type="button">Send message</button></p>
+                <p class="helper">I reply by email. You can also <a class="link" href="#">write to me on LinkedIn</a>.</p>
               </div>
             </div>
             <div>

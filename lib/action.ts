@@ -125,7 +125,6 @@ const formatAndStoreFile = async (file: File, uniqueId: string) => {
 // errors are thrown in the functions called and need to be caught and handled
 // here
 
-/* eslint-disable-next-line */
 export const createPotentialCustomer = async (formData: FormData) => {
   // this needs to accept the validated form data JS object
   const data = formData;

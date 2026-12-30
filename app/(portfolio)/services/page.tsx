@@ -10,8 +10,6 @@ import {
 } from '@/ui/Card/card';
 import Text from '@/ui/Text/text';
 import { SmallCTAButton, CTAButton } from '@/ui/Button/cta-button';
-import { Prisma } from '@prisma/client';
-import { JsonValue } from '@prisma/client/runtime/library';
 import Link from 'next/link';
 import { CardItemAnimationWrapper } from '@/ui/util/animation-wrapper';
 import { Metadata } from 'next';
@@ -34,19 +32,6 @@ export const metadata: Metadata = {
   ],
 };
 
-interface Service {
-  id: number;
-  icon?: string | null;
-  title: string;
-  description?: string | null;
-  cta?: string | null;
-  additionalInfo?: JsonValue | null;
-  imageUrl?: string | null;
-  imageAlt?: string | null;
-  fullDescription?: string | null;
-  ctaLink?: string | null;
-}
-
 interface CardStyles {
   color:
     | 'gradientPrimary'
@@ -57,13 +42,13 @@ interface CardStyles {
     | 'solidBackground'
     | 'solidDetail'
     | undefined;
-  border: string | undefined;
+  border: string;
   iconColor?: string | undefined;
   gridClass: string;
 }
 
 const ServicesPage = async () => {
-  const servicesContent: Service[] = await getServicesContent();
+  const servicesContent = await getServicesContent();
 
   return (
     <>
@@ -77,34 +62,25 @@ const ServicesPage = async () => {
         ></MotionHeading>
       </div>
       <div className='grid grid-cols-1 gap-y-4 p-6 lg:grid-cols-12 mx-auto md:px-8 lg:px-16 lg:gap-x-6 lg:items-center'>
-        {servicesContent
-          // Filter services with additionalInfo
-          .filter((service) => service.additionalInfo !== null)
-          .sort((first, second) => {
-            // Sort these filtered services
-            const indexA = (first.additionalInfo as Prisma.JsonObject).index;
-            const indexB = (second.additionalInfo as Prisma.JsonObject).index;
-
-            const numIndexA = typeof indexA === 'number' ? indexA : 0;
-            const numIndexB = typeof indexB === 'number' ? indexB : 0;
-            return numIndexA - numIndexB;
-          })
+        {[...servicesContent]
+          .sort(
+            (first, second) =>
+              first.additionalInfo.index - second.additionalInfo.index,
+          )
           .map((service) => {
             // Map to render Cards
-            const additionalInfo = service.additionalInfo as Prisma.JsonObject;
-
             let cardStyles: CardStyles = {
               color: 'gradientGrayDetail',
-              border: 'border-2 border-[var(--color-primary)]',
-              iconColor: 'text-[var(--color-foreground)]',
+              border: 'border-2 border-(--color-primary)',
+              iconColor: 'text-(--color-foreground)',
               gridClass: 'col-span-5',
             };
 
-            if (additionalInfo.group === 'main') {
+            if (service.additionalInfo.group === 'main') {
               cardStyles = {
                 color: 'gradientPrimary',
-                border: 'border-2 border-[var(--color-accent-soft)]',
-                iconColor: 'text-[var(--color-accent)]',
+                border: 'border-2 border-(--color-accent-soft)',
+                iconColor: 'text-(--color-accent)',
                 gridClass: 'col-span-7 lg:my-1 lg:mr-8',
               };
             }
@@ -120,11 +96,11 @@ const ServicesPage = async () => {
                 <Card
                   edge='rounded'
                   color={cardStyles.color}
-                  className={`transition-all duration-300 ease-in-out transform hover:scale-105 ${cardStyles.border} hover:border-[var(--color-highlight)] ${cardStyles.gridClass} pt-2 lg:min-h-[40rem]`}
+                  className={`transition-all duration-300 ease-in-out transform hover:scale-105 ${cardStyles.border} hover:border-(--color-highlight) ${cardStyles.gridClass} pt-2 lg:min-h-160`}
                 >
                   <CardHeader>
                     <ServiceIcon
-                      icon={service.icon ? service.icon : undefined}
+                      icon={service.icon}
                       color={cardStyles.iconColor}
                       className='mb-2'
                     />
@@ -154,7 +130,7 @@ const ServicesPage = async () => {
                       <SmallCTAButton className='md:hidden'>
                         {service.cta}
                       </SmallCTAButton>
-                      <CTAButton className='hidden md:flex !text-lg'>
+                      <CTAButton className='hidden md:flex text-lg!'>
                         {service.cta}
                       </CTAButton>
                     </Link>

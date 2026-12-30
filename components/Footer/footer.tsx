@@ -11,9 +11,9 @@ import { PrivacyPolicyModal } from '@/components/Modal/modal';
 
 const Footer = () => {
   return (
-    <footer className='bg-[var(--color-background)]' role='contentinfo'>
+    <footer className='bg-(--color-background)' role='contentinfo'>
       <nav role='navigation'>
-        <div className='mx-auto max-w-screen'>
+        <div className='mx-auto'>
           <div className='md:grid md:grid-cols-4 md:pt-6 md:justify-center items-center'>
             <div className='md:col-span-1 pt-1.5 mb-3 md:mb-0 flex flex-row align-center justify-center'>
               <div className='md:hidden'>
@@ -48,7 +48,7 @@ const Footer = () => {
               </ul>
             </div>
             <div className='col-start-4 flex flex-col place-content-around'>
-              <ul className='md:flex md:flex-col grid grid-cols-2 text-[var(--color-foreground)]'>
+              <ul className='md:flex md:flex-col grid grid-cols-2 text-(--color-foreground)'>
                 <li className='mb-4 flex place-content-center'>
                   <FooterMenuItem>
                     <a
@@ -69,7 +69,7 @@ const Footer = () => {
             </div>
           </div>
 
-          <hr className='my-6 border-[var(--color-primary)] sm:mx-auto lg:my-8' />
+          <hr className='my-6 border-(--color-primary) sm:mx-auto lg:my-8' />
           <div className='flex flex-col items-center text-center pb-1.5'>
             <Text as='p' textColor='default' size='small'>
               © 2026 Alex Hepburn

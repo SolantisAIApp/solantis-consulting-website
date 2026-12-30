@@ -8,7 +8,7 @@ import MenuItem from '@/ui/MenuItem/menu-item';
 import { CTAButton } from '@/ui/Button/cta-button';
 import Link from 'next/link';
 import HamburgerIcon from '@/ui/assets/HamburgerIcon/hamburger-icon';
-import { motion } from 'framer-motion';
+import { motion, stagger, Variants } from 'framer-motion';
 import * as DropdownMenuPrimitive from '@radix-ui/react-dropdown-menu';
 import { Heading } from '@/ui/Heading/heading';
 
@@ -19,12 +19,11 @@ const navLinks = [
   { name: 'Contact', href: '/contact', isButton: true },
 ];
 
-const containerVariants = {
+const containerVariants: Variants = {
   hidden: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.15,
-      staggerDirection: -1,
+      delayChildren: stagger(0.15, { from: 'last' }),
       type: 'spring',
       stiffness: 200,
     },
@@ -32,8 +31,7 @@ const containerVariants = {
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.15,
-      staggerDirection: 1,
+      delayChildren: stagger(0.15),
       type: 'spring',
       stiffness: 200,
     },
@@ -49,7 +47,7 @@ const itemVariants = {
 const NavigationBar = () => {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const navContentClass = dropdownOpen ? 'opacity-0' : 'opacity-80';
-  const navBarOverlayClass = dropdownOpen ? 'bg-[var(--color-background)]' : '';
+  const navBarOverlayClass = dropdownOpen ? 'bg-(--color-background)' : '';
 
   return (
     <nav
@@ -106,7 +104,7 @@ const NavigationBar = () => {
           </div>
         </DropdownMenuPrimitive.Trigger>
         <DropdownMenuPrimitive.Portal>
-          <DropdownMenuPrimitive.Content className='top-0 min-h-screen w-screen flex flex-col items-start bg-[var(--color-background)] focus:outline-none'>
+          <DropdownMenuPrimitive.Content className='top-0 min-h-screen w-screen flex flex-col items-start bg-(--color-background) focus:outline-hidden'>
             <motion.div
               variants={containerVariants}
               initial='hidden'

@@ -45,6 +45,34 @@ function useCarousel() {
   return context;
 }
 
+const NO_SCROLL_SNAPS: number[] = [];
+
+// rerenders when the carousel starts again or shows another slide
+const useCarouselValue = <Value,>(
+  api: CarouselApi,
+  readValue: (api: NonNullable<CarouselApi>) => Value,
+  valueBeforeStart: Value,
+) => {
+  const subscribe = React.useCallback(
+    (onChange: () => void) => {
+      api?.on('reInit', onChange);
+      api?.on('select', onChange);
+
+      return () => {
+        api?.off('reInit', onChange);
+        api?.off('select', onChange);
+      };
+    },
+    [api],
+  );
+
+  return React.useSyncExternalStore(
+    subscribe,
+    () => (api ? readValue(api) : valueBeforeStart),
+    () => valueBeforeStart,
+  );
+};
+
 // dot button hook
 interface useDotButtonType {
   selectedIndex: number;
@@ -53,8 +81,16 @@ interface useDotButtonType {
 }
 
 export const useDotButton = (api: CarouselApi): useDotButtonType => {
-  const [selectedIndex, setSelectedIndex] = React.useState(0);
-  const [scrollSnaps, setScrollSnaps] = React.useState<number[]>([]);
+  const selectedIndex = useCarouselValue(
+    api,
+    (carousel) => carousel.selectedScrollSnap(),
+    0,
+  );
+  const scrollSnaps = useCarouselValue(
+    api,
+    (carousel) => carousel.scrollSnapList(),
+    NO_SCROLL_SNAPS,
+  );
 
   const onDotButtonClick = React.useCallback(
     (index: number) => {
@@ -64,28 +100,6 @@ export const useDotButton = (api: CarouselApi): useDotButtonType => {
     },
     [api],
   );
-
-  const onInit = React.useCallback((api: CarouselApi) => {
-    if (api) {
-      setScrollSnaps(api.scrollSnapList());
-    }
-  }, []);
-
-  const onSelect = React.useCallback((api: CarouselApi) => {
-    if (api) {
-      setSelectedIndex(api.selectedScrollSnap());
-    }
-  }, []);
-
-  React.useEffect(() => {
-    if (!api) return;
-
-    onInit(api);
-    onSelect(api);
-    api.on('reInit', onInit);
-    api.on('reInit', onSelect);
-    api.on('select', onSelect);
-  }, [api, onInit, onSelect]);
 
   return {
     selectedIndex,
@@ -121,17 +135,16 @@ const Carousel = React.forwardRef<
     // Use the hook to get data for dot buttons
     const { selectedIndex, scrollSnaps, onDotButtonClick } = useDotButton(api);
 
-    const [canScrollPrev, setCanScrollPrev] = React.useState(false);
-    const [canScrollNext, setCanScrollNext] = React.useState(false);
-
-    const onSelect = React.useCallback((api: CarouselApi) => {
-      if (!api) {
-        return;
-      }
-
-      setCanScrollPrev(api.canScrollPrev());
-      setCanScrollNext(api.canScrollNext());
-    }, []);
+    const canScrollPrev = useCarouselValue(
+      api,
+      (carousel) => carousel.canScrollPrev(),
+      false,
+    );
+    const canScrollNext = useCarouselValue(
+      api,
+      (carousel) => carousel.canScrollNext(),
+      false,
+    );
 
     const scrollPrev = React.useCallback(() => {
       api?.scrollPrev();
@@ -181,20 +194,6 @@ const Carousel = React.forwardRef<
 
       setApi(api);
     }, [api, setApi]);
-
-    React.useEffect(() => {
-      if (!api) {
-        return;
-      }
-
-      onSelect(api);
-      api.on('reInit', onSelect);
-      api.on('select', onSelect);
-
-      return () => {
-        api.off('select', onSelect);
-      };
-    }, [api, onSelect]);
 
     // adjust opacity of slides based on their position
 
@@ -322,7 +321,7 @@ const CarouselPrevious = React.forwardRef<
       onClick={scrollPrev}
       {...props}
     >
-      <ChevronLeft className='h-11 w-11 text-[var(--color-foreground)]' />
+      <ChevronLeft className='h-11 w-11 text-(--color-foreground)' />
       <span className='sr-only'>Previous slide</span>
     </Button>
   );
@@ -351,7 +350,7 @@ const CarouselNext = React.forwardRef<
       onClick={scrollNext}
       {...props}
     >
-      <ChevronRight className='h-11 w-11 text-[var(--color-foreground)]' />
+      <ChevronRight className='h-11 w-11 text-(--color-foreground)' />
       <span className='sr-only'>Next slide</span>
     </Button>
   );
@@ -367,8 +366,8 @@ const DotButton: React.FC<{
   return (
     <div className='flex flex-row flex-wrap justify-center items-center'>
       <Button
-        className={` p-0 my-8 rounded-full bg-[var(--color-detail)] h-4 w-4 ${
-          isSelected ? 'bg-[var(--color-accent)]' : ''
+        className={` p-0 my-8 rounded-full bg-(--color-detail) h-4 w-4 ${
+          isSelected ? 'bg-(--color-accent)' : ''
         }`}
         type='button'
         onClick={onClick}

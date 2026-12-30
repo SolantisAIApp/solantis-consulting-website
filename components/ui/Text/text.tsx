@@ -13,11 +13,11 @@ const textVariants = cva(['text-body'], {
       tiny: 'text-xs  tracking-[0.007em] antialiased text-pretty whitespace-normal md:text-sm',
     },
     textColor: {
-      default: 'text-[var(--color-foreground)]',
-      muted: 'text-[var(--color-foreground)] opacity-80',
-      accent: 'text-[var(--color-highlight)] font-bold drop-shadow-sm',
+      default: 'text-(--color-foreground)',
+      muted: 'text-(--color-foreground) opacity-80',
+      accent: 'text-(--color-highlight) font-bold drop-shadow-xs',
       highlight:
-        'text-white px-2 py-1 rounded bg-gradient-to-tr from-[var(--color-accent-active)] to-[var(--color-accent)]',
+        'text-white px-2 py-1 rounded-sm bg-linear-to-tr from-(--color-accent-active) to-(--color-accent)',
     },
   },
   defaultVariants: {
@@ -37,9 +37,9 @@ export interface TextProps
 }
 
 const Text: React.FC<TextProps> = ({
-  size = 'default',
-  textColor = 'default',
-  as = 'p',
+  size,
+  textColor,
+  as,
   children,
   className,
   ...props
@@ -50,7 +50,7 @@ const Text: React.FC<TextProps> = ({
   const Component = as === 'p' ? 'p' : 'span';
 
   return (
-    <Component className={`${className} ${combinedClasses}`} {...props}>
+    <Component className={`${className ?? ''} ${combinedClasses}`} {...props}>
       {children}
     </Component>
   );

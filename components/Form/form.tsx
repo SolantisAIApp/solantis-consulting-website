@@ -3,7 +3,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { ContactFormSchema } from '@/lib/auth';
-import { useForm } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 import { useEffect, useState } from 'react';
 
 import { SmallCTAButton } from '@/ui/Button/cta-button';
@@ -48,7 +48,7 @@ export const ContactForm = ({ fullForm }: { fullForm?: boolean }) => {
     form.setValue('formType', fullForm ? 'contact' : 'modal');
   }, [form, fullForm]);
 
-  const watchType = form.watch('type');
+  const watchType = useWatch({ control: form.control, name: 'type' });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const onSubmit = async (data: z.infer<typeof ContactFormSchema>) => {
@@ -64,7 +64,7 @@ export const ContactForm = ({ fullForm }: { fullForm?: boolean }) => {
       formType,
     }); */
 
-    const contactFormData: FormData = new FormData();
+    const contactFormData = new FormData();
     contactFormData.append('type', data.type);
     contactFormData.append('email', data.email);
     contactFormData.append('message', data.message);
@@ -86,7 +86,7 @@ export const ContactForm = ({ fullForm }: { fullForm?: boolean }) => {
           toast({
             title: response.message,
             description: (
-              <pre className='mt-2 rounded-md bg-[var(--color-black)] p-1'>
+              <pre className='mt-2 rounded-md bg-black p-1'>
                 <code className='text-xs text-mercury'>
                   {JSON.stringify(response.data, null, 2)}
                 </code>
@@ -100,7 +100,7 @@ export const ContactForm = ({ fullForm }: { fullForm?: boolean }) => {
           });
         }
       }
-    } catch (error) {
+    } catch {
       // Handle unexpected errors
       toast({
         title: 'Error',
@@ -116,9 +116,9 @@ export const ContactForm = ({ fullForm }: { fullForm?: boolean }) => {
       <Form {...form}>
         <form
           onSubmit={(...args) => void form.handleSubmit(onSubmit)(...args)}
-          className='bg-[var(--color-background)]/25 mx-auto md:grid md:grid-cols-2 md:gap-x-10 max-w-full'
+          className='mx-auto md:grid md:grid-cols-2 md:gap-x-10 max-w-full'
         >
-          <div className='md:col-start-1 flex md:items-end flex-col min-h-[13.25rem]'>
+          <div className='md:col-start-1 flex md:items-end flex-col min-h-53'>
             <FormField
               control={form.control}
               name='type'
@@ -176,7 +176,7 @@ export const ContactForm = ({ fullForm }: { fullForm?: boolean }) => {
                   name='customType'
                   defaultValue=''
                   render={({ field }) => (
-                    <FormItem className='min-w-60 min-h-[3.25rem] md:pl-96'>
+                    <FormItem className='min-w-60 min-h-13 md:pl-96'>
                       <FormControl>
                         <Input
                           placeholder='Please specify.'
@@ -217,7 +217,7 @@ export const ContactForm = ({ fullForm }: { fullForm?: boolean }) => {
               control={form.control}
               name='message'
               render={({ field }) => (
-                <FormItem className='my-3 flex flex-col items-start min-h-[8.25rem] md:min-h-[17rem] min-w-72'>
+                <FormItem className='my-3 flex flex-col items-start min-h-33 md:min-h-68 min-w-72'>
                   <FormLabel>Message</FormLabel>
                   <FormControl>
                     <Textarea
@@ -231,7 +231,7 @@ export const ContactForm = ({ fullForm }: { fullForm?: boolean }) => {
               )}
             />
             {/*  {fullForm && (
-              <div className='min-h-[8.25rem]'>
+              <div className='min-h-33'>
                 <FormField
                   control={form.control}
                   name='file'
@@ -259,7 +259,7 @@ export const ContactForm = ({ fullForm }: { fullForm?: boolean }) => {
               type='submit'
               variant='cta'
               size='xs'
-              className='inline-flex place-items-center min-w-20 mt-1 drop-shadow-lg bg-[var(--color-background)] text-[var(--color-foreground)] border border-[var(--color-accent)]'
+              className='inline-flex place-items-center min-w-20 mt-1 drop-shadow-lg bg-(--color-background) text-(--color-foreground) border border-(--color-accent)'
               disabled={isSubmitting}
             >
               {isSubmitting ? <LoadinSpinner /> : 'Submit'}

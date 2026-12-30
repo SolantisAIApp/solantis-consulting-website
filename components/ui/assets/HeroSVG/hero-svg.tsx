@@ -1,8 +1,8 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { motion, Variants } from 'framer-motion';
 
-const svgVariants = {
+const svgVariants: Variants = {
   hidden: { opacity: 0, y: -50 },
   visible: {
     opacity: 1,
@@ -11,7 +11,7 @@ const svgVariants = {
   },
 };
 
-const pathVariants = {
+const pathVariants: Variants = {
   hidden: {
     pathLength: 0,
   },
@@ -34,7 +34,7 @@ export const HeroSVG = () => {
         xmlSpace='preserve'
         viewBox='0 0 80 80'
         height='40vh'
-        className='fill-[var(--color-foreground)]'
+        className='fill-(--color-foreground)'
         initial='hidden'
         animate='visible'
         variants={svgVariants}

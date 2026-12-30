@@ -57,7 +57,7 @@ export const FlipCard = React.forwardRef<HTMLDivElement, FlipCardProps>(
       setIsAnimating(false);
       if (isFlipped && ctaRef.current) {
         setTimeout(() => {
-          ctaRef.current && ctaRef.current.focus();
+          ctaRef.current?.focus();
         }, 400);
       }
     };
@@ -93,7 +93,7 @@ export const FlipCard = React.forwardRef<HTMLDivElement, FlipCardProps>(
           className='w-full h-full relative'
           initial={false}
           animate={{ rotateY: isFlipped ? 180 : 0 }}
-          transition={{ duration: 0.4, animationDuration: 'normal' }}
+          transition={{ duration: 0.4 }}
           onAnimationComplete={handleAnimationComplete}
         >
           <FlipCardFront style={{ backfaceVisibility: 'hidden' }}>
@@ -164,7 +164,7 @@ const FlipCardFront = React.forwardRef<HTMLDivElement, FlipCardFrontProps>(
       <Component
         ref={ref}
         {...props}
-        className={`absolute w-full h-full ${className}`}
+        className={`absolute w-full h-full ${className ?? ''}`}
         style={{ backfaceVisibility: 'hidden', position: 'absolute' }}
       >
         {children}
@@ -187,7 +187,7 @@ const FlipCardBack = React.forwardRef<HTMLDivElement, FlipCardFrontProps>(
           transform: 'rotateY(180deg)',
           position: 'absolute',
         }}
-        className={`absolute w-full h-full ${className}`}
+        className={`absolute w-full h-full ${className ?? ''}`}
       >
         {children}
       </Component>
@@ -248,7 +248,7 @@ export const FlipCardTitle: React.FC<{
         as='h3'
         color='default'
         size='h3Small'
-        className={`p-0 md:hidden ${className}`}
+        className={`p-0 md:hidden ${className ?? ''}`}
         {...props}
       >
         {children}
@@ -257,7 +257,7 @@ export const FlipCardTitle: React.FC<{
         as='h3'
         color='default'
         size='h3Default'
-        className={`p-0 hidden md:flex ${className}`}
+        className={`p-0 hidden md:flex ${className ?? ''}`}
         {...props}
       >
         {children}

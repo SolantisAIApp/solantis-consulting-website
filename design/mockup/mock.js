@@ -7,7 +7,7 @@ const option = (name, fallback) => OPTIONS.get(name) || fallback;
 
 document.documentElement.classList.toggle(
   'dark',
-  option('theme', 'light') === 'dark'
+  option('theme', 'light') === 'dark',
 );
 
 // each headline in two halves: one above the drawing, one below
@@ -34,7 +34,7 @@ const SERVICES = [
     text: 'One shared base of your data, tools and rules. Your first agent runs on it, measured against a number you choose.',
   },
   {
-    name: 'AI across your business',
+    name: 'An AI team for your business',
     hook: 'Put AI to work everywhere',
     situation: 'You want AI that does real work, not one more tool.',
     text: 'Agents that work like team members. They need less checking as they prove themselves.',
@@ -79,21 +79,51 @@ const PROJECTS = [
 
 const QUESTIONS = [
   // one question per service, in the order of the services, then the one about the result
-  ['Where does AI pay off first?', 'Where work repeats and a number shows the result. The strategy session finds that place.'],
-  ['How do we make AI part of the business?', 'With one shared base of your data, tools and rules. Every agent works from it.'],
-  ['Can AI take over real work?', 'Yes, one process at a time. Agents get more to do as they prove themselves.'],
-  ['How do we get AI that gets better with use?', 'Every correction becomes a rule and a test. So it improves with each week of use.'],
-  ['Can you build our AI product?', 'Yes. You get a first version real users can try, measured from day one.'],
-  ['How do I know it pays off?', 'We agree on one number and measure it before and after.'],
+  [
+    'Where does AI pay off first?',
+    'Where work repeats and a number shows the result. The strategy session finds that place.',
+  ],
+  [
+    'How do we make AI part of the business?',
+    'With one shared base of your data, tools and rules. Every agent works from it.',
+  ],
+  [
+    'Can AI take over real work?',
+    'Yes, one process at a time. Agents get more to do as they prove themselves.',
+  ],
+  [
+    'How do we get AI that gets better with use?',
+    'Every correction becomes a rule and a test. So it improves with each week of use.',
+  ],
+  [
+    'Can you build our AI product?',
+    'Yes. You get a first version real users can try, measured from day one.',
+  ],
+  [
+    'How do I know it pays off?',
+    'We agree on one number and measure it before and after.',
+  ],
 ];
 
 // what someone asks before booking a call
 const CALL_QUESTIONS = [
-  ['Is the call really free?', 'Yes. No invoice, and nothing you have to sign up for after it.'],
+  [
+    'Is the call really free?',
+    'Yes. No invoice, and nothing you have to sign up for after it.',
+  ],
   ['Do I need to prepare?', 'No. Bring the one process that bothers you most.'],
-  ['Will you try to sell me something?', "No. If AI won't pay off for you, I'll tell you."],
-  ["What if I'm not technical?", "You don't need to be. We talk about your business, not about models."],
-  ['What happens after the call?', 'You decide. If we fit, I send you a short proposal with one number to reach.'],
+  [
+    'Will you try to sell me something?',
+    "No. If AI won't pay off for you, I'll tell you.",
+  ],
+  [
+    "What if I'm not technical?",
+    "You don't need to be. We talk about your business, not about models.",
+  ],
+  [
+    'What happens after the call?',
+    'You decide. If we fit, I send you a short proposal with one number to reach.',
+  ],
   QUESTIONS[5],
 ];
 
@@ -123,9 +153,18 @@ function logo(className) {
 function tree(className) {
   const sun = gradient();
   const nodes = [
-    [200, 96, 2], [146, 150, 1], [254, 166, 3], [112, 84, 3], [288, 70, 1], [168, 56, 4], [232, 40, 2],
+    [200, 96, 2],
+    [146, 150, 1],
+    [254, 166, 3],
+    [112, 84, 3],
+    [288, 70, 1],
+    [168, 56, 4],
+    [232, 40, 2],
   ]
-    .map(([x, y, color]) => `<circle cx="${x}" cy="${y}" r="9" fill="var(--brand-${color}-strong)"/>`)
+    .map(
+      ([x, y, color]) =>
+        `<circle cx="${x}" cy="${y}" r="9" fill="var(--brand-${color}-strong)"/>`,
+    )
     .join('');
   return `<svg class="art ${className}" viewBox="0 0 400 380" aria-hidden="true">
     <defs>${sun.markup}<clipPath id="${sun.id}clip"><rect x="0" y="0" width="400" height="318"/></clipPath></defs>
@@ -173,11 +212,15 @@ function dotLogo() {
   </svg>`;
 }
 
+// the chosen drawing where a service has several: the tree and the loop
+const CHOSEN_ART = { 2: 1, 3: 3 };
+
 // one small drawing per service, from the same shapes as the logo
-function serviceArt(number, variant = 0) {
+function serviceArt(number, variant = CHOSEN_ART[number] || 0) {
   const sun = gradient();
   const rows = `<rect x="20" y="126" width="180" height="10" rx="5" fill="#5172cd"/><rect x="50" y="144" width="120" height="8" rx="4" fill="#5172cd" opacity=".6"/>`;
-  const line = 'fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"';
+  const line =
+    'fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"';
   const drawings = [
     `<path d="M140 122 A30 30 0 0 1 200 122 Z" fill="url(#${sun.id})"/>
      <path d="M36 114 Q96 14 168 76" ${line} stroke="var(--brand-2-strong)" stroke-dasharray="2 12"/>
@@ -227,7 +270,9 @@ function serviceArt(number, variant = 0) {
        ${dot(110, 74, 2, 10)}${rows}`,
     ],
   };
-  const drawing = variants[number] ? variants[number][variant] : drawings[number];
+  const drawing = variants[number]
+    ? variants[number][variant]
+    : drawings[number];
   return `<svg class="sart" viewBox="0 0 220 160" aria-hidden="true"><defs>${sun.markup}</defs>${drawing}</svg>`;
 }
 
@@ -239,17 +284,22 @@ const TINTS = {
 
 function tintFilters() {
   const channel = (colors, at) =>
-    colors.map((color) => (parseInt(color.slice(at, at + 2), 16) / 255).toFixed(3)).join(' ');
+    colors
+      .map((color) => (parseInt(color.slice(at, at + 2), 16) / 255).toFixed(3))
+      .join(' ');
   const filters = Object.entries(TINTS)
     .map(
-      ([name, colors]) => `<filter id="tint-${name}" color-interpolation-filters="sRGB">
+      ([
+        name,
+        colors,
+      ]) => `<filter id="tint-${name}" color-interpolation-filters="sRGB">
         <feColorMatrix type="matrix" values=".2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 0 0 0 1 0"/>
         <feComponentTransfer>
           <feFuncR type="table" tableValues="${channel(colors, 1)}"/>
           <feFuncG type="table" tableValues="${channel(colors, 3)}"/>
           <feFuncB type="table" tableValues="${channel(colors, 5)}"/>
         </feComponentTransfer>
-      </filter>`
+      </filter>`,
     )
     .join('');
   return `<svg width="0" height="0" style="position:absolute" aria-hidden="true">${filters}</svg>`;
@@ -311,39 +361,45 @@ function serviceSlides() {
         <p>${service.situation}</p>
         <div class="slide-actions"><a class="btn" data-go="service">Explore</a><a class="link" data-go="book">Book a free call</a></div>
       </div>
-    </article>`
+    </article>`,
   ).join('');
 }
 
 function serviceBigCards() {
   return SERVICES.map(
-    (service, number) => `<article class="gcard ${GLOWS[number]} svc${number === 4 ? ' svc--wide' : ''}" id="service-${number}">
+    (
+      service,
+      number,
+    ) => `<article class="gcard ${GLOWS[number]} svc${number === 4 ? ' svc--wide' : ''}" id="service-${number}">
       ${serviceArt(number)}
       <h2 class="big">${service.name}</h2>
       <p><b>${service.situation}</b></p>
       <p>${service.text}</p>
       <p style="padding-top:8px"><a class="btn" data-go="service">Explore</a></p>
-    </article>`
+    </article>`,
   ).join('');
 }
 
 function serviceChips() {
   return SERVICES.map(
-    (service, number) => `<button class="chip" data-target="service-${number}">${service.hook}</button>`
+    (service, number) =>
+      `<button class="chip" data-target="service-${number}">${service.hook}</button>`,
   ).join('');
 }
 
 function projectSlides() {
-  const slides = PROJECTS.slice(1).map(
-    (project, number) => `<article class="gcard ${GLOWS[number + 2]} slide">
+  const slides = PROJECTS.slice(1)
+    .map(
+      (project, number) => `<article class="gcard ${GLOWS[number + 2]} slide">
       ${project.image ? `<img class="shot" src="../img/${project.image}" alt="A screen of ${project.name}" />` : '<div class="ph">A picture of the playbook at work</div>'}
       <div>
         <h3 class="big">${project.name}</h3>
         <p>${project.line}</p>
         <div class="slide-actions"><a class="btn" data-go="${project.page || 'work'}">See the project</a></div>
       </div>
-    </article>`
-  ).join('');
+    </article>`,
+    )
+    .join('');
   return `${slides}<article class="later pslide"><strong>Next project</strong><br>The content pipeline goes here once it's public.</article>`;
 }
 
@@ -354,7 +410,8 @@ function projectVisual(number) {
   }
   if (number === 1) {
     const run = (kind) => `<i class="run run--${kind}"></i>`;
-    const row = (name, kinds) => `<span>${name}</span>${kinds.map(run).join('')}`;
+    const row = (name, kinds) =>
+      `<span>${name}</span>${kinds.map(run).join('')}`;
     return `<div class="pic">
       <div class="runs">
         ${row('Stock positions', ['ok', 'gap', 'gap'])}
@@ -374,7 +431,10 @@ function projectVisual(number) {
 
 function projectRows() {
   return PROJECTS.map(
-    (project, number) => `<article class="gcard ${GLOWS[number + 1]} prow${number % 2 ? ' prow--flip' : ''}">
+    (
+      project,
+      number,
+    ) => `<article class="gcard ${GLOWS[number + 1]} prow${number % 2 ? ' prow--flip' : ''}">
       <div class="prow-visual">${projectVisual(number)}</div>
       <div>
         <h2 class="big">${project.name}</h2>
@@ -384,19 +444,23 @@ function projectRows() {
           <a class="${project.page ? 'link' : 'btn btn--outline'}" href="#">See the code</a>
         </div>
       </div>
-    </article>`
+    </article>`,
   ).join('');
 }
 
 function flipCards(count, questions = QUESTIONS) {
-  return questions.slice(0, count)
+  return questions
+    .slice(0, count)
     .map(
-      ([question, answer], number) => `<button class="flip" aria-expanded="false">
+      (
+        [question, answer],
+        number,
+      ) => `<button class="flip" aria-expanded="false">
         <span class="flip-inner">
           <span class="flip-face gcard ${GLOWS[number]}"><span class="big">${question}</span><span class="btn">Reveal</span></span>
           <span class="flip-face flip-back gcard ${GLOWS[number]}"><p>${answer}</p><span class="btn btn--outline">Back</span></span>
         </span>
-      </button>`
+      </button>`,
     )
     .join('');
 }
@@ -407,9 +471,15 @@ function setUpCarousels() {
     const dots = carousel.querySelector('.dots');
     const slides = [...track.children];
     const goTo = (number) =>
-      slides[number].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      slides[number].scrollIntoView({
+        behavior: 'smooth',
+        inline: 'center',
+        block: 'nearest',
+      });
     dots.innerHTML = slides
-      .map((_, number) => `<button aria-label="Show card ${number + 1}"></button>`)
+      .map(
+        (_, number) => `<button aria-label="Show card ${number + 1}"></button>`,
+      )
       .join('');
     const buttons = [...dots.children];
     let current = 0;
@@ -418,17 +488,22 @@ function setUpCarousels() {
       current = slides.reduce(
         (nearest, slide, number) =>
           Math.abs(slide.offsetLeft + slide.offsetWidth / 2 - middle) <
-          Math.abs(slides[nearest].offsetLeft + slides[nearest].offsetWidth / 2 - middle)
+          Math.abs(
+            slides[nearest].offsetLeft +
+              slides[nearest].offsetWidth / 2 -
+              middle,
+          )
             ? number
             : nearest,
-        0
+        0,
       );
       buttons.forEach((button, number) =>
-        button.setAttribute('aria-current', String(number === current))
+        button.setAttribute('aria-current', String(number === current)),
       );
     };
     buttons.forEach((button, number) => (button.onclick = () => goTo(number)));
-    carousel.querySelector('[data-prev]').onclick = () => goTo(Math.max(0, current - 1));
+    carousel.querySelector('[data-prev]').onclick = () =>
+      goTo(Math.max(0, current - 1));
     carousel.querySelector('[data-next]').onclick = () =>
       goTo(Math.min(slides.length - 1, current + 1));
     track.addEventListener('scroll', mark, { passive: true });
@@ -445,28 +520,40 @@ function setUpScrollReactions() {
           once.unobserve(entry.target);
         }
       }),
-    { threshold: 0.2 }
+    { threshold: 0.2 },
   );
-  document.querySelectorAll('.reveal').forEach((element) => once.observe(element));
+  document
+    .querySelectorAll('.reveal')
+    .forEach((element) => once.observe(element));
 
   // the statement in the middle of the screen is the current one
   const middle = { rootMargin: '-45% 0px -45% 0px' };
   const statements = new IntersectionObserver(
     (entries) =>
-      entries.forEach((entry) => entry.target.classList.toggle('on', entry.isIntersecting)),
-    middle
+      entries.forEach((entry) =>
+        entry.target.classList.toggle('on', entry.isIntersecting),
+      ),
+    middle,
   );
-  document.querySelectorAll('.statement').forEach((element) => statements.observe(element));
+  document
+    .querySelectorAll('.statement')
+    .forEach((element) => statements.observe(element));
 
   const scene = document.querySelector('.scene');
   if (scene) {
-    const steps = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) scene.dataset.step = entry.target.dataset.step;
-      });
-      // a step starts as soon as it enters the lower quarter of the screen
-    }, { rootMargin: '-72% 0px -24% 0px' });
-    scene.querySelectorAll('.sstep').forEach((element) => steps.observe(element));
+    const steps = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting)
+            scene.dataset.step = entry.target.dataset.step;
+        });
+        // a step starts as soon as it enters the lower quarter of the screen
+      },
+      { rootMargin: '-72% 0px -24% 0px' },
+    );
+    scene
+      .querySelectorAll('.sstep')
+      .forEach((element) => steps.observe(element));
   }
 }
 
@@ -485,16 +572,26 @@ function setUpHero() {
     hero.classList.add('dark', 'band--dark');
     addEventListener(
       'scroll',
-      () => hero.style.setProperty('--p', Math.min(1, scrollY / (innerHeight * 0.6))),
-      { passive: true }
+      () =>
+        hero.style.setProperty(
+          '--p',
+          Math.min(1, scrollY / (innerHeight * 0.6)),
+        ),
+      { passive: true },
     );
   }
   if (kind === 'c') {
     art.outerHTML = logo('art hero-art');
     hero.addEventListener('pointermove', (event) => {
       const box = hero.getBoundingClientRect();
-      hero.style.setProperty('--mx', `${event.clientX - box.left - box.width / 2}px`);
-      hero.style.setProperty('--my', `${event.clientY - box.top - box.height / 2}px`);
+      hero.style.setProperty(
+        '--mx',
+        `${event.clientX - box.left - box.width / 2}px`,
+      );
+      hero.style.setProperty(
+        '--my',
+        `${event.clientY - box.top - box.height / 2}px`,
+      );
     });
   }
   if (kind === 'd') {
@@ -522,10 +619,17 @@ document.addEventListener('DOMContentLoaded', () => {
   fill('[data-part="closing"]', closing);
   fill('[data-tree]', () => tree(''));
   fill('[data-service-art]', (element) =>
-    serviceArt(Number(element.dataset.serviceArt), Number(element.dataset.variant || 0))
+    serviceArt(
+      Number(element.dataset.serviceArt),
+      element.dataset.variant ? Number(element.dataset.variant) : undefined,
+    ),
   );
   fill('[data-photo]', (element) =>
-    photo(element.dataset.photo, element.dataset.tint, element.getAttribute('style'))
+    photo(
+      element.dataset.photo,
+      element.dataset.tint,
+      element.getAttribute('style'),
+    ),
   );
   document.querySelectorAll('[data-title]').forEach((element) => {
     element.textContent = TITLE;
@@ -536,7 +640,8 @@ document.addEventListener('DOMContentLoaded', () => {
   fillInside('[data-projects="slides"]', projectSlides);
   fillInside('[data-projects="rows"]', projectRows);
   fillInside('[data-flips]', (element) => {
-    if (element.dataset.list === 'call') return flipCards(CALL_QUESTIONS.length, CALL_QUESTIONS);
+    if (element.dataset.list === 'call')
+      return flipCards(CALL_QUESTIONS.length, CALL_QUESTIONS);
     // data-pick names the questions a page shows, by their place in the list
     const picked = element.dataset.pick
       ? element.dataset.pick.split(',').map((place) => QUESTIONS[Number(place)])
@@ -548,7 +653,10 @@ document.addEventListener('DOMContentLoaded', () => {
   setUpHero();
   if (page === 'home' && option('order', 'steps') === 'services') {
     const services = document.querySelector('[data-sec="services"]');
-    services.parentNode.insertBefore(services, document.querySelector('[data-sec="approach"]'));
+    services.parentNode.insertBefore(
+      services,
+      document.querySelector('[data-sec="approach"]'),
+    );
   }
 
   document.querySelectorAll('[data-go]').forEach((link) => {
@@ -556,21 +664,28 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   document.querySelectorAll('.flip').forEach((card) => {
     card.onclick = () =>
-      card.setAttribute('aria-expanded', String(card.classList.toggle('is-open')));
+      card.setAttribute(
+        'aria-expanded',
+        String(card.classList.toggle('is-open')),
+      );
   });
   document.querySelectorAll('.chip').forEach((chip) => {
     chip.onclick = () => {
       const card = document.getElementById(chip.dataset.target);
-      document.querySelectorAll('.svc').forEach((other) => other.classList.remove('is-lit'));
+      document
+        .querySelectorAll('.svc')
+        .forEach((other) => other.classList.remove('is-lit'));
       card.classList.add('is-lit');
       card.scrollIntoView({ behavior: 'smooth', block: 'center' });
     };
   });
   document.querySelectorAll('.tab').forEach((tab) => {
     tab.onclick = () => {
-      document.querySelectorAll('.tab').forEach((other) =>
-        other.setAttribute('aria-selected', String(other === tab))
-      );
+      document
+        .querySelectorAll('.tab')
+        .forEach((other) =>
+          other.setAttribute('aria-selected', String(other === tab)),
+        );
       document.querySelectorAll('[data-panel]').forEach((panel) => {
         panel.hidden = panel.dataset.panel !== tab.dataset.tab;
       });

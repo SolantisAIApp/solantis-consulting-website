@@ -30,7 +30,7 @@ const CollapsibleTrigger: React.FC<{ triggerTitle: string | undefined }> = ({
         >
           {triggerTitle}
         </Heading>
-        <RowSpacingIcon className='text-[var(--color-highlight)] md:w-6 md:h-6' />
+        <RowSpacingIcon className='text-(--color-highlight) md:w-6 md:h-6' />
       </MotionButton>
     </CollapsiblePrimitive.Trigger>
   );
@@ -42,7 +42,7 @@ const CollapsibleContent: React.FC<{
 }> = ({ listItems, className }) => {
   return (
     <CollapsiblePrimitive.Content
-      className={`${className} border-2 border-[var(--color-accent-soft)] p-1.5 pt-3 md:p-6 mx-6`}
+      className={`${className ?? ''} border-2 border-(--color-accent-soft) p-1.5 pt-3 md:p-6 mx-6`}
     >
       <StaggeredAnimationWrapper>
         <ul>
@@ -52,7 +52,7 @@ const CollapsibleContent: React.FC<{
               <motion.li
                 variants={staggerAnimationVariants}
                 key={index}
-                className='flex flex-row items-center text-[var(--color-foreground)] py-1 pb-2 justify-center md:mb-3 lg:mb-5'
+                className='flex flex-row items-center text-(--color-foreground) py-1 pb-2 justify-center md:mb-3 lg:mb-5'
               >
                 {parts.length > 1 ? (
                   // Render parts separately with different styles if a colon
@@ -118,7 +118,7 @@ const CollapsibleContentJson: React.FC<{
 }> = ({ className, children }) => {
   return (
     <CollapsiblePrimitive.Content
-      className={`${className} border-2 border-[var(--color-accent-soft)] p-1.5 pt-3 md:p-6 mx-6`}
+      className={`${className ?? ''} border-2 border-(--color-accent-soft) p-1.5 pt-3 md:p-6 mx-6`}
     >
       <div>{children}</div>
     </CollapsiblePrimitive.Content>

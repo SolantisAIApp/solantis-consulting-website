@@ -1,6 +1,6 @@
 'use client';
 
-import { easeInOut, motion } from 'framer-motion';
+import { easeInOut, motion, stagger } from 'framer-motion';
 import React from 'react';
 
 const cardItemAnimationVariants = {
@@ -53,8 +53,7 @@ export const staggerAnimationVariants = {
     y: 0,
     transition: {
       ease: easeInOut,
-      staggerChildren: 0.2,
-      delayChildren: 0.1,
+      delayChildren: stagger(0.2, { startDelay: 0.1 }),
       duration: 0.15,
       when: 'beforeChildren',
     },

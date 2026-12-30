@@ -75,7 +75,7 @@ const AboutPage = () => {
               >
                 {item}
                 {index < introHeading.length - 1 && (
-                  <span className='text-[var(--color-muted)] ml-2'>
+                  <span className='text-(--color-muted) ml-2'>
                     {introHeading.slice(index + 1).join(' ')}{' '}
                   </span>
                 )}
@@ -90,7 +90,7 @@ const AboutPage = () => {
               >
                 {item}
                 {index < introHeading.length - 1 && (
-                  <span className='text-[var(--color-muted)] ml-2'>
+                  <span className='text-(--color-muted) ml-2'>
                     {introHeading.slice(index + 1).join(' ')}{' '}
                   </span>
                 )}
@@ -111,7 +111,7 @@ const AboutPage = () => {
                 <CardItemAnimationWrapper animate='floatUp'>
                   {videoDescriptions[index].length > 0 ? (
                     <ul className='flex content-start p-8 pt-16'>
-                      <div className='flex flex-col content-start justify-center border-2 border-[var(--color-foreground)] rounded p-2 pb-2.5'>
+                      <div className='flex flex-col content-start justify-center border-2 border-(--color-foreground) rounded-sm p-2 pb-2.5'>
                         {videoDescriptions[index].map(
                           (description, descIndex) => {
                             const parts = description.split(':');

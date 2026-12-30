@@ -93,7 +93,7 @@ const FormItem = React.forwardRef<
 FormItem.displayName = 'FormItem';
 
 const FormLabel = React.forwardRef<
-  React.ElementRef<typeof LabelPrimitive.Root>,
+  React.ComponentRef<typeof LabelPrimitive.Root>,
   React.ComponentPropsWithoutRef<typeof LabelPrimitive.Root>
 >(({ ...props }, ref) => {
   const { error, formItemId } = useFormField();
@@ -101,7 +101,7 @@ const FormLabel = React.forwardRef<
   return (
     <Label
       ref={ref}
-      className={cn(error && 'text-[var(--color-destructive)]')}
+      className={cn(error && 'text-(--color-destructive)')}
       intent='labelAbove'
       htmlFor={formItemId}
       {...props}
@@ -111,7 +111,7 @@ const FormLabel = React.forwardRef<
 FormLabel.displayName = 'FormLabel';
 
 const FormControl = React.forwardRef<
-  React.ElementRef<typeof Slot>,
+  React.ComponentRef<typeof Slot>,
   React.ComponentPropsWithoutRef<typeof Slot>
 >(({ ...props }, ref) => {
   const { error, formItemId, formDescriptionId, formMessageId } =
@@ -164,7 +164,7 @@ const FormMessage = React.forwardRef<
       ref={ref}
       id={formMessageId}
       className={cn(
-        'text-xs mt-1.5 tracking-wider font-medium text-[var(--color-destructive)]',
+        'text-xs mt-1.5 tracking-wider font-medium text-(--color-destructive)',
         className,
       )}
       {...props}

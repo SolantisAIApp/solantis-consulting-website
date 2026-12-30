@@ -39,7 +39,7 @@ const HamburgerIcon: React.FC<HamburgerIconProps> = ({
     <motion.svg
       xmlns='http://www.w3.org/2000/svg'
       viewBox='0 0 24 24'
-      className='p-2.5 w-11 h-11 text-[var(--color-foreground)] transition-colors'
+      className='p-2.5 w-11 h-11 text-(--color-foreground) transition-colors'
       onClick={toggleOpen}
       aria-label='Toggle menu'
     >
