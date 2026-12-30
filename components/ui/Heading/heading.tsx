@@ -2,7 +2,7 @@
 
 import { cva, VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
-import { motion, MotionProps, Variants } from 'framer-motion';
+import { motion, MotionProps, stagger, Variants } from 'framer-motion';
 import React from 'react';
 
 const headingVariants = cva(
@@ -73,7 +73,7 @@ export interface HeadingProps
 
 export const Heading: React.FC<HeadingProps> = ({
   children,
-  as = 'h2',
+  as,
   size,
   color,
   className,
@@ -102,9 +102,9 @@ const childVariants: Variants = {
 };
 
 export const MotionHeading: React.FC<HeadingProps & MotionProps> = ({
-  as = 'h1',
+  as,
   size,
-  color = 'default',
+  color,
   text,
   spanText,
   ...props
@@ -119,14 +119,14 @@ export const MotionHeading: React.FC<HeadingProps & MotionProps> = ({
   return (
     <Component className={`w-full ${combinedClasses}`} {...props}>
       <span className='sr-only'>{text}</span>
-      <motion.div className={`${spanText && 'text-left w-11/12'}`}>
+      <motion.div className={spanText && 'text-left w-11/12'}>
         <motion.span
           className='inline font-[var(--font-exo2)] tracking-[0.008em]'
           aria-hidden
           initial='hidden'
           animate='visible'
           transition={{
-            staggerChildren: 0.05,
+            delayChildren: stagger(0.05),
             ease: 'easeInOut',
             type: 'spring',
           }}
@@ -145,7 +145,7 @@ export const MotionHeading: React.FC<HeadingProps & MotionProps> = ({
             animate='visible'
             transition={{
               delay,
-              staggerChildren: 0.05,
+              delayChildren: stagger(0.05),
               ease: 'easeInOut',
               type: 'spring',
             }}

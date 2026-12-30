@@ -27,7 +27,7 @@ interface LabelProps
 }
 
 const Label = React.forwardRef<
-  React.ElementRef<typeof LabelPrimitive.Root>,
+  React.ComponentRef<typeof LabelPrimitive.Root>,
   LabelProps
 >(({ className, intent, children, ...props }, ref) => (
   <LabelPrimitive.Root

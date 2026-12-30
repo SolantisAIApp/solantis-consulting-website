@@ -45,7 +45,7 @@ export const InputFile = forwardRef<HTMLInputElement, InputFileProps>(
 
     return (
       <div
-        className={`${className} relative grid grid-cols-2 w-full max-w-sm items-center`}
+        className={`${className ?? ''} relative grid grid-cols-2 w-full max-w-sm items-center`}
         ref={ref}
       >
         <Label intent='labelAbove' htmlFor='file'>

@@ -8,7 +8,7 @@ import MenuItem from '@/ui/MenuItem/menu-item';
 import { CTAButton } from '@/ui/Button/cta-button';
 import Link from 'next/link';
 import HamburgerIcon from '@/ui/assets/HamburgerIcon/hamburger-icon';
-import { motion, Variants } from 'framer-motion';
+import { motion, stagger, Variants } from 'framer-motion';
 import * as DropdownMenuPrimitive from '@radix-ui/react-dropdown-menu';
 import { Heading } from '@/ui/Heading/heading';
 
@@ -23,8 +23,7 @@ const containerVariants: Variants = {
   hidden: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.15,
-      staggerDirection: -1,
+      delayChildren: stagger(0.15, { from: 'last' }),
       type: 'spring',
       stiffness: 200,
     },
@@ -32,8 +31,7 @@ const containerVariants: Variants = {
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.15,
-      staggerDirection: 1,
+      delayChildren: stagger(0.15),
       type: 'spring',
       stiffness: 200,
     },

@@ -37,9 +37,9 @@ export interface TextProps
 }
 
 const Text: React.FC<TextProps> = ({
-  size = 'default',
-  textColor = 'default',
-  as = 'p',
+  size,
+  textColor,
+  as,
   children,
   className,
   ...props
@@ -50,7 +50,7 @@ const Text: React.FC<TextProps> = ({
   const Component = as === 'p' ? 'p' : 'span';
 
   return (
-    <Component className={`${className} ${combinedClasses}`} {...props}>
+    <Component className={`${className ?? ''} ${combinedClasses}`} {...props}>
       {children}
     </Component>
   );

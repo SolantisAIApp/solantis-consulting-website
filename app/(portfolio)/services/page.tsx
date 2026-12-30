@@ -42,7 +42,7 @@ interface CardStyles {
     | 'solidBackground'
     | 'solidDetail'
     | undefined;
-  border: string | undefined;
+  border: string;
   iconColor?: string | undefined;
   gridClass: string;
 }

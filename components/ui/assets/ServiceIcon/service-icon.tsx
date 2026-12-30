@@ -8,7 +8,7 @@ export const ServiceIcon: React.FC<{
   const safeIcon = typeof icon === 'string' ? sanitizeHTML(icon) : '';
   return (
     <div
-      className={`${color} ${className} flex place-content-center`}
+      className={`${color ?? ''} ${className ?? ''} flex place-content-center`}
       dangerouslySetInnerHTML={{ __html: safeIcon }}
     />
   );

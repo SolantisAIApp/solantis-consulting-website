@@ -3,7 +3,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { ContactFormSchema } from '@/lib/auth';
-import { useForm } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 import { useEffect, useState } from 'react';
 
 import { SmallCTAButton } from '@/ui/Button/cta-button';
@@ -48,7 +48,7 @@ export const ContactForm = ({ fullForm }: { fullForm?: boolean }) => {
     form.setValue('formType', fullForm ? 'contact' : 'modal');
   }, [form, fullForm]);
 
-  const watchType = form.watch('type');
+  const watchType = useWatch({ control: form.control, name: 'type' });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const onSubmit = async (data: z.infer<typeof ContactFormSchema>) => {
@@ -64,7 +64,7 @@ export const ContactForm = ({ fullForm }: { fullForm?: boolean }) => {
       formType,
     }); */
 
-    const contactFormData: FormData = new FormData();
+    const contactFormData = new FormData();
     contactFormData.append('type', data.type);
     contactFormData.append('email', data.email);
     contactFormData.append('message', data.message);
@@ -100,7 +100,7 @@ export const ContactForm = ({ fullForm }: { fullForm?: boolean }) => {
           });
         }
       }
-    } catch (error) {
+    } catch {
       // Handle unexpected errors
       toast({
         title: 'Error',

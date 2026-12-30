@@ -42,7 +42,7 @@ const CollapsibleContent: React.FC<{
 }> = ({ listItems, className }) => {
   return (
     <CollapsiblePrimitive.Content
-      className={`${className} border-2 border-[var(--color-accent-soft)] p-1.5 pt-3 md:p-6 mx-6`}
+      className={`${className ?? ''} border-2 border-[var(--color-accent-soft)] p-1.5 pt-3 md:p-6 mx-6`}
     >
       <StaggeredAnimationWrapper>
         <ul>
@@ -118,7 +118,7 @@ const CollapsibleContentJson: React.FC<{
 }> = ({ className, children }) => {
   return (
     <CollapsiblePrimitive.Content
-      className={`${className} border-2 border-[var(--color-accent-soft)] p-1.5 pt-3 md:p-6 mx-6`}
+      className={`${className ?? ''} border-2 border-[var(--color-accent-soft)] p-1.5 pt-3 md:p-6 mx-6`}
     >
       <div>{children}</div>
     </CollapsiblePrimitive.Content>
