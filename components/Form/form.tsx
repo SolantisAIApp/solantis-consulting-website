@@ -116,7 +116,7 @@ export const ContactForm = ({ fullForm }: { fullForm?: boolean }) => {
       <Form {...form}>
         <form
           onSubmit={(...args) => void form.handleSubmit(onSubmit)(...args)}
-          className='mx-auto md:grid md:grid-cols-2md:gap-x-10 max-w-full'
+          className='mx-auto md:grid md:grid-cols-2 md:gap-x-10 max-w-full'
         >
           <div className='md:col-start-1 flex md:items-end flex-col min-h-53'>
             <FormField
