@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Solantis Consulting — mockup, Home</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="../mock.css?v=4" />
+    <script src="../mock.js?v=4"></script>
+  </head>
+  <body data-page="home">
+    <div data-part="header"></div>
+    <main>
+      <section class="hero">
+        <div class="col hero-inner">
+          <h1 class="hero-line hero-top" data-top></h1>
+          <span data-art></span>
+          <p class="hero-line hero-bottom" data-bottom></p>
+          <p class="hero-sub">AI agents that know your business and get better every week.</p>
+          <div class="hero-actions">
+            <a class="btn btn--lg" data-go="book">Book a free call</a>
+            <a class="btn btn--lg btn--outline" href="#me">Who's behind this</a>
+          </div>
+        </div>
+        <a class="cue" href="#me">Scroll</a>
+      </section>
+
+      <section class="band band--card" id="me">
+        <div class="col">
+          <div class="intro">
+            <div class="intro-photo reveal"><span data-photo="portrait"></span></div>
+            <div class="intro-text">
+              <h2 class="duo">Hi, I'm Alex. <em>I make AI part of your business.</em></h2>
+              <p>Most teams use AI a little, each person in their own way. It doesn't know the business, so it repeats its mistakes.</p>
+              <p>I fix that at the root. AI should earn its place the way a good colleague does.</p>
+              <p style="padding-top:8px"><a class="btn btn--outline" data-go="about">About me</a></p>
+            </div>
+          </div>
+          <div class="facts-row">
+            <p class="fact reveal"><b>40,080</b><span>values my agents filled correctly in 9 test runs of Solantis</span></p>
+            <p class="fact reveal"><b>0</b><span>existing values changed in those runs</span></p>
+            <p class="fact reveal"><b>8 of 9</b><span>runs without one invented value. The ninth is in the report too.</span></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="band band--dark dark">
+        <div class="col">
+          <h2 class="duo">What I focus on. <em>Four things.</em></h2>
+          <div class="statements">
+            <p class="statement">AI that knows your business.</p>
+            <p class="statement">Measured against your goals.</p>
+            <p class="statement">Better every week.</p>
+            <p class="statement">Steered by you.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" data-sec="approach" id="approach">
+        <div class="col">
+          <h2 class="duo">Three steps. <em>One direction.</em></h2>
+          <div class="scene" data-step="0">
+            <div class="scene-art"><span data-tree></span></div>
+            <div>
+              <div class="sstep" data-step="1">
+                <p class="sstep-num">Step 1</p>
+                <h3 class="big">One shared base</h3>
+                <p>Your data, tools and rules, in one place for every agent. Always current.</p>
+              </div>
+              <div class="sstep" data-step="2">
+                <p class="sstep-num">Step 2</p>
+                <h3 class="big">Agents you can trust</h3>
+                <p>Built on that base. Tested against what your team says good looks like.</p>
+              </div>
+              <div class="sstep" data-step="3">
+                <p class="sstep-num">Step 3</p>
+                <h3 class="big">More freedom, earned</h3>
+                <p>Agents that perform get more to do alone. The rest are improved or dropped.</p>
+                <p><a class="btn" data-go="book">Find your first step</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band band--card" data-sec="services">
+        <div class="col">
+          <h2 class="duo">Services. <em>Where you can start.</em></h2>
+        </div>
+        <div class="carousel">
+          <div class="carousel-track" data-services="slides"></div>
+          <div class="carousel-nav">
+            <button class="btn btn--outline" data-prev aria-label="Previous service">‹</button>
+            <div class="dots"></div>
+            <button class="btn btn--outline" data-next aria-label="Next service">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="band">
+        <div class="col">
+          <h2 class="duo">Work. <em>I've built what I offer.</em></h2>
+          <div class="gcard gcard--main proof">
+            <a class="video video--wide" href="#"><img src="https://i.ytimg.com/vi/jcfmPSpqkKI/hqdefault.jpg" alt="The Solantis demo video" /></a>
+            <div>
+              <h3 class="big">Solantis</h3>
+              <p>My own product. Agents fill the gaps in your data without guessing, and you approve the plan.</p>
+              <p style="padding-top:8px"><a class="btn" data-go="case-study">Read the case study</a></p>
+            </div>
+          </div>
+        </div>
+        <div class="carousel" style="margin-top:40px">
+          <div class="carousel-track" data-projects="slides"></div>
+          <div class="carousel-nav">
+            <button class="btn btn--outline" data-prev aria-label="Previous project">‹</button>
+            <div class="dots"></div>
+            <button class="btn btn--outline" data-next aria-label="Next project">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="band band--dark dark">
+        <div class="col">
+          <h2 class="duo">Questions. <em>Fair ones.</em></h2>
+          <div class="grid-3" data-flips></div>
+        </div>
+      </section>
+
+      <div data-part="closing"></div>
+    </main>
+    <div data-part="footer"></div>
+  </body>
+</html>

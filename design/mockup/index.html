@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Solantis Consulting — website mockup</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        background: #2a2b33;
+        color: #f1f1f4;
+        font: 13px/1.4 system-ui, sans-serif;
+      }
+      .tools {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 14px;
+        padding: 10px 14px;
+        background: #1b1c22;
+        border-bottom: 1px solid #3a3b45;
+      }
+      label {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        color: #b9bac6;
+      }
+      select {
+        font: inherit;
+        color: #f1f1f4;
+        background: #2a2b33;
+        border: 1px solid #4a4b57;
+        border-radius: 6px;
+        padding: 5px 8px;
+        cursor: pointer;
+      }
+      select:disabled {
+        opacity: 0.4;
+        cursor: default;
+      }
+      .picks {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 14px;
+        background: #22232a;
+        border-bottom: 1px solid #3a3b45;
+      }
+      .picks code {
+        flex: 1;
+        font: 12px ui-monospace, monospace;
+        color: #dcdcec;
+      }
+      .picks button {
+        font: inherit;
+        color: #f1f1f4;
+        background: #5172cd;
+        border: 0;
+        border-radius: 6px;
+        padding: 5px 12px;
+        cursor: pointer;
+      }
+      .stage {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        padding: 12px;
+      }
+      .pane {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+      }
+      .pane-name {
+        padding: 0 0 6px;
+        color: #b9bac6;
+      }
+      .frame {
+        flex: 1;
+        min-height: 0;
+        overflow: hidden;
+        border-radius: 8px;
+        background: #fff;
+      }
+      iframe {
+        border: 0;
+        transform-origin: top left;
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="tools">
+      <label>Page
+        <select id="page">
+          <option value="home">Home</option>
+          <option value="work">Work</option>
+          <option value="case-study">Case study</option>
+          <option value="services">Services</option>
+          <option value="service">One service</option>
+          <option value="about">About</option>
+          <option value="book">Book a call</option>
+          <option value="options">Options to pick from</option>
+        </select>
+      </label>
+      <label>View
+        <select id="view">
+          <option value="after">New design</option>
+          <option value="before">Today's live site</option>
+          <option value="both">Side by side</option>
+        </select>
+      </label>
+      <label>Hero
+        <select id="hero" data-home>
+          <option value="a">A — a tree grows from the logo</option>
+          <option value="b">B — sunrise, dark</option>
+          <option value="c" selected>C — the light follows your pointer</option>
+          <option value="d">D — the logo in dots, dark</option>
+          <option value="e">E — your photo beside the words</option>
+        </select>
+      </label>
+      <label>Headline
+        <select id="h" data-home></select>
+      </label>
+      <label>After the intro
+        <select id="order" data-home>
+          <option value="steps">The three steps first</option>
+          <option value="services">The services first</option>
+        </select>
+      </label>
+      <label>Theme
+        <select id="theme">
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </label>
+      <label>Width
+        <select id="width">
+          <option value="1280">Desktop</option>
+          <option value="390">Phone</option>
+        </select>
+      </label>
+    </div>
+    <div class="picks">
+      <span>Your picks</span>
+      <code id="picks"></code>
+      <button id="copy">Copy</button>
+    </div>
+    <div class="stage" id="stage"></div>
+
+    <script>
+      const HEADLINES = [
+        'Run by AI, steered by you.',
+        "Let's grow AI that grows with you",
+        "Let's grow a business that runs itself",
+        "Let's grow your business with AI",
+        "Let's make AI grow with you",
+        "Let's build AI that grows with you",
+      ];
+      // the page of today's live site that each mockup page replaces
+      const LIVE_PAGES = {
+        home: '/',
+        work: '/projects',
+        'case-study': '/projects',
+        services: '/services',
+        service: '/services',
+        about: '/about',
+        book: '/contact',
+        options: null,
+      };
+      const NAMES = ['page', 'view', 'hero', 'h', 'order', 'theme', 'width'];
+      const controls = Object.fromEntries(
+        NAMES.map((name) => [name, document.getElementById(name)])
+      );
+      controls.h.innerHTML = HEADLINES.map(
+        (headline, index) => `<option value="${index}">${index + 1} — ${headline}</option>`
+      ).join('');
+
+      const stage = document.getElementById('stage');
+      const value = (name) => controls[name].value;
+      const label = (name) => controls[name].selectedOptions[0].textContent;
+
+      function afterAddress() {
+        const options = new URLSearchParams(
+          ['hero', 'h', 'order', 'theme'].map((name) => [name, value(name)])
+        );
+        // a new number here makes the browser load the pages again instead of old copies
+        options.set('v', '4');
+        return `pages/${value('page')}.html?${options}`;
+      }
+
+      function show() {
+        const isHome = value('page') === 'home';
+        document.querySelectorAll('[data-home]').forEach((select) => {
+          select.disabled = !isHome;
+        });
+
+        const panes = [];
+        const livePage = LIVE_PAGES[value('page')];
+        if (value('view') !== 'after' && livePage) {
+          panes.push({ name: "Today's live site", address: `https://alexhepburn.dev${livePage}` });
+        }
+        if (value('view') !== 'before' || !livePage) {
+          panes.push({ name: 'New design', address: afterAddress() });
+        }
+        stage.innerHTML = panes
+          .map(
+            (pane) => `<div class="pane"><div class="pane-name">${pane.name}</div>
+              <div class="frame"><iframe src="${pane.address}" title="${pane.name}"></iframe></div></div>`
+          )
+          .join('');
+        fit();
+
+        document.getElementById('picks').textContent = isHome
+          ? `Hero ${value('hero').toUpperCase()}, headline ${Number(value('h')) + 1}, ${label('order').toLowerCase()}, ${label('theme').toLowerCase()}`
+          : `${label('page')} page`;
+      }
+
+      // each page is drawn at its real width and scaled down to fit its pane
+      function fit() {
+        const width = Number(value('width'));
+        const frames = stage.querySelectorAll('.frame');
+        const room = (stage.clientWidth - 24 - 12 * (frames.length - 1)) / frames.length;
+        const scale = Math.min(1, room / width);
+        frames.forEach((frame) => {
+          frame.style.width = `${width * scale}px`;
+          const page = frame.firstElementChild;
+          page.style.width = `${width}px`;
+          page.style.height = `${frame.clientHeight / scale}px`;
+          page.style.transform = `scale(${scale})`;
+        });
+      }
+
+      NAMES.forEach((name) => controls[name].addEventListener('change', show));
+      addEventListener('resize', fit);
+      // a link clicked inside the mockup moves the Page dropdown along
+      addEventListener('message', (event) => {
+        const page = event.data && event.data.mockPage;
+        if (page && page !== value('page') && page in LIVE_PAGES) {
+          controls.page.value = page;
+          show();
+        }
+      });
+      document.getElementById('copy').onclick = () =>
+        navigator.clipboard.writeText(document.getElementById('picks').textContent);
+      show();
+    </script>
+  </body>
+</html>
