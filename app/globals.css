@@ -138,7 +138,7 @@
     @apply font-sans;
   }
   body {
-    @apply overflow-x-hidden bg-background text-foreground antialiased;
+    @apply overflow-x-clip bg-background text-foreground antialiased;
   }
   ::placeholder {
     @apply text-muted-foreground;

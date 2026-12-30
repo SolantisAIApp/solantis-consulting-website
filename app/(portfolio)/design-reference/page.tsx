@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { Menu } from 'lucide-react';
 import { MotionSamples } from '@/components/DesignReference/motion-samples';
 import { Band, COLUMN } from '@/ui/Band/band';
 import { Button } from '@/ui/Button/button';
@@ -58,6 +59,9 @@ const DesignReferencePage = () => {
             </Button>
             <Button variant='brand' size='small'>
               Header, 32 px
+            </Button>
+            <Button variant='brandIcon' size='tap' aria-label='Icon, 44 px'>
+              <Menu size={20} />
             </Button>
           </div>
         </section>

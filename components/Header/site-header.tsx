@@ -24,9 +24,14 @@ export const SiteHeader = () => {
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setIsMenuOpen(false);
     };
+    const closeOnBack = () => {
+      setIsMenuOpen(false);
+    };
     addEventListener('keydown', closeOnEscape);
+    addEventListener('popstate', closeOnBack);
     return () => {
       removeEventListener('keydown', closeOnEscape);
+      removeEventListener('popstate', closeOnBack);
     };
   }, [isMenuOpen]);
 
@@ -71,7 +76,7 @@ export const SiteHeader = () => {
             setIsMenuOpen(!isMenuOpen);
           }}
         >
-          {isMenuOpen ? <X size={22} /> : <Menu size={22} />}
+          {isMenuOpen ? <X size={20} /> : <Menu size={20} />}
         </Button>
       </div>
       <div
