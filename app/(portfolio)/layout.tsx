@@ -64,7 +64,7 @@ const Layout = ({
       suppressHydrationWarning
     >
       <GoogleTagManager gtmId='GTM-KLTDTBZ8' />
-      <body className='bg-[var(--color-background)]'>
+      <body className='bg-(--color-background)'>
         <ThemeProvider>
           <RootLayout header={<NavigationBar />} footer={<Footer />}>
             {children}

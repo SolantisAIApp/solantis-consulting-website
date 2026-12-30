@@ -1,6 +1,44 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-mercury: #e6e6e8;
+  --color-electricBlue: #007fff;
+  --color-darkElectricBlue: #0861c5;
+  --color-backgroundLight: #f8f8fe;
+
+  --font-display: var(--font-space-grotesk);
+  --font-body: var(--font-open-sans);
+
+  --background-image-radial-gradient-light: var(--radial-gradient-light);
+  --background-image-radial-gradient-dark: var(--radial-gradient-dark);
+  --background-image-radial-gradient-primary: var(--radial-gradient-primary);
+  --background-image-radial-gradient-detail: var(--radial-gradient-detail);
+
+  --breakpoint-lg-mobile: 390px;
+
+  --default-ring-color: rgb(59 130 246 / 0.5);
+}
+
+/* defaults for borders, placeholders and the pointer on buttons */
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: #e5e7eb;
+  }
+  ::placeholder {
+    color: #9ca3af;
+  }
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+}
 
 @layer base {
   html {

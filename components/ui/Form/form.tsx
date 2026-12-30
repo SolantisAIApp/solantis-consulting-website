@@ -101,7 +101,7 @@ const FormLabel = React.forwardRef<
   return (
     <Label
       ref={ref}
-      className={cn(error && 'text-[var(--color-destructive)]')}
+      className={cn(error && 'text-(--color-destructive)')}
       intent='labelAbove'
       htmlFor={formItemId}
       {...props}
@@ -164,7 +164,7 @@ const FormMessage = React.forwardRef<
       ref={ref}
       id={formMessageId}
       className={cn(
-        'text-xs mt-1.5 tracking-wider font-medium text-[var(--color-destructive)]',
+        'text-xs mt-1.5 tracking-wider font-medium text-(--color-destructive)',
         className,
       )}
       {...props}

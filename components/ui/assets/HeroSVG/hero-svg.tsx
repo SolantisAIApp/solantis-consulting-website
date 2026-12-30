@@ -34,7 +34,7 @@ export const HeroSVG = () => {
         xmlSpace='preserve'
         viewBox='0 0 80 80'
         height='40vh'
-        className='fill-[var(--color-foreground)]'
+        className='fill-(--color-foreground)'
         initial='hidden'
         animate='visible'
         variants={svgVariants}

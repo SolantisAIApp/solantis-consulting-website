@@ -82,7 +82,7 @@ export const GitHubData = async () => {
           <Link href='https://github.com/alexahepburn'>
             <SmallCTAButton>
               <span className='inline-flex h-4 w-11 items-center justify-center'>
-                <GitHubLogoIcon className='h-[1.2rem] w-[1.2rem] text-[var(--color-icon)]' />
+                <GitHubLogoIcon className='h-[1.2rem] w-[1.2rem] text-(--color-icon)' />
               </span>
               Code
             </SmallCTAButton>

@@ -9,7 +9,7 @@ const Skeleton = ({ className, isShort, ...props }: SkeletonProps) => {
   return (
     <div
       className={cn(
-        `animate-pulse rounded-md bg-[var(--color-detail)] ${isShort ? 'w-[255.15px] h-[453.6px]' : ''}`,
+        `animate-pulse rounded-md bg-(--color-detail) ${isShort ? 'w-[255.15px] h-[453.6px]' : ''}`,
         className,
       )}
       {...props}

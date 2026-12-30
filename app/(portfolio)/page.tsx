@@ -47,7 +47,7 @@ const HomePage = async () => {
     return parts.map((part, index) => {
       if (part.startsWith('**') && part.endsWith('**')) {
         return (
-          <strong className='text-[var(--color-background)]' key={index}>
+          <strong className='text-(--color-background)' key={index}>
             {part.slice(2, -2)}
           </strong>
         );
@@ -91,10 +91,10 @@ const HomePage = async () => {
             </SmallCTAButton>
           </div>
           <div className='hidden md:grid gap-12 grid-cols-2 grid-rows-1 mt-12 md:mt-20 lg:max-w-sm lg:m-auto lg:mt-12 lg:mb-6'>
-            <CTAButton className='!font-bold'>
+            <CTAButton className='font-bold!'>
               <Link href='/about'>About Me</Link>
             </CTAButton>
-            <CTAButton className='!font-bold'>
+            <CTAButton className='font-bold!'>
               <Link href='/services'>My Services</Link>
             </CTAButton>
           </div>
@@ -131,7 +131,7 @@ const HomePage = async () => {
                   size='large'
                   textColor='default'
                   style={{ whiteSpace: 'pre-wrap' }}
-                  className='pt-4 md:text-xl/8 tracking-wide lg:pt-12 !text-left max-w-prose mx-auto'
+                  className='pt-4 md:text-xl/8 tracking-wide lg:pt-12 text-left! max-w-prose mx-auto'
                 >
                   {item.shortDescription.replace(/\. /g, '.\n\n')}
                 </Text>
@@ -143,7 +143,7 @@ const HomePage = async () => {
                   </SmallCTAButton>
                 </div>
                 <div className='hidden md:block md:mt-16'>
-                  <CTAButton className='!text-lg'>
+                  <CTAButton className='text-lg!'>
                     <Link href='/about'>{item.cta}</Link>
                   </CTAButton>
                 </div>
@@ -167,7 +167,7 @@ const HomePage = async () => {
                 return (
                   <CarouselItem
                     key={service.id}
-                    className='basis-10/12 flex flex-grow transition-opacity min-h-max'
+                    className='basis-10/12 flex grow transition-opacity min-h-max'
                   >
                     <Card
                       edge='sharp'
@@ -191,7 +191,7 @@ const HomePage = async () => {
                               as='p'
                               size='small'
                               textColor='default'
-                              className='!text-left'
+                              className='text-left!'
                             >
                               {formatBoldText(service.shortDescription)}
                             </Text>
@@ -201,7 +201,7 @@ const HomePage = async () => {
                               as='p'
                               size='large'
                               textColor='default'
-                              className='!text-left'
+                              className='text-left!'
                             >
                               {formatBoldText(service.shortDescription)}
                             </Text>
@@ -217,7 +217,7 @@ const HomePage = async () => {
                             </SmallCTAButton>
                           </div>
                           <div className='hidden md:block md:mt-16'>
-                            <CTAButton className='!text-lg'>
+                            <CTAButton className='text-lg!'>
                               <Link href={service.ctaLink}>{service.cta}</Link>
                             </CTAButton>
                           </div>
@@ -240,10 +240,10 @@ const HomePage = async () => {
               as='h2'
               color='default'
               size='h2Small'
-              className='inline !text-left'
+              className='inline text-left!'
             >
               {sectionTitles?.[0]}
-              <span className='text-[var(--color-muted)] ml-2'>
+              <span className='text-(--color-muted) ml-2'>
                 {sectionTitles?.[1]}
               </span>
             </Heading>
@@ -283,7 +283,7 @@ const HomePage = async () => {
                         as='p'
                         size='large'
                         textColor='muted'
-                        className='hidden md:block text-xl !mt-8'
+                        className='hidden md:block text-xl mt-8!'
                         style={{ whiteSpace: 'pre-wrap' }}
                       >
                         {project.description.replace(/([!?]) /g, '$1\n\n')}
@@ -316,7 +316,7 @@ const HomePage = async () => {
           as='h2'
           color='default'
           size='h2Small'
-          className='inline !text-left'
+          className='inline text-left!'
         >
           FAQ
         </Heading>

@@ -38,7 +38,7 @@ const ContactPage = () => {
             <Card
               color='gradientGrayDetail'
               edge='rounded'
-              className='text-[var(--color-foreground)] py-2 px-3.5 md:pb-4 md:w-4/5'
+              className='text-(--color-foreground) py-2 px-3.5 md:pb-4 md:w-4/5'
             >
               <ContactForm fullForm />
             </Card>
@@ -47,7 +47,7 @@ const ContactPage = () => {
             <Card
               color='gradientGrayPrimary'
               edge='rounded'
-              className='text-[var(--color-foreground)] py-2 px-3.5 md:pb-4 min-h-3/6'
+              className='text-(--color-foreground) py-2 px-3.5 md:pb-4'
             >
               <CardHeader>
                 <Heading

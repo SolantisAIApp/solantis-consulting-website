@@ -321,7 +321,7 @@ const CarouselPrevious = React.forwardRef<
       onClick={scrollPrev}
       {...props}
     >
-      <ChevronLeft className='h-11 w-11 text-[var(--color-foreground)]' />
+      <ChevronLeft className='h-11 w-11 text-(--color-foreground)' />
       <span className='sr-only'>Previous slide</span>
     </Button>
   );
@@ -350,7 +350,7 @@ const CarouselNext = React.forwardRef<
       onClick={scrollNext}
       {...props}
     >
-      <ChevronRight className='h-11 w-11 text-[var(--color-foreground)]' />
+      <ChevronRight className='h-11 w-11 text-(--color-foreground)' />
       <span className='sr-only'>Next slide</span>
     </Button>
   );
@@ -366,8 +366,8 @@ const DotButton: React.FC<{
   return (
     <div className='flex flex-row flex-wrap justify-center items-center'>
       <Button
-        className={` p-0 my-8 rounded-full bg-[var(--color-detail)] h-4 w-4 ${
-          isSelected ? 'bg-[var(--color-accent)]' : ''
+        className={` p-0 my-8 rounded-full bg-(--color-detail) h-4 w-4 ${
+          isSelected ? 'bg-(--color-accent)' : ''
         }`}
         type='button'
         onClick={onClick}

@@ -50,12 +50,12 @@ export const InputFile = forwardRef<HTMLInputElement, InputFileProps>(
       >
         <Label intent='labelAbove' htmlFor='file'>
           <span
-            className={`bg-[var(--color-detail)] text-[var(--color-foreground)/80] px-4 py-2 rounded-full ${isFocused ? 'ring-2 ring-offset-1 ring-offset-[var(--color-accent-soft)] ring-[var(--color-accent)] ring-opacity-50 text-body text-[var(--color-foreground)] file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-[var(--color-foreground)]/80 focus:bg-[var(--color-background)] disabled:cursor-not-allowed disabled:opacity-50 transition-transform duration-150 ease-in-out' : ''}`}
+            className={`bg-(--color-detail) text-[var(--color-foreground)/80] px-4 py-2 rounded-full ${isFocused ? 'ring-2 ring-offset-1 ring-offset-(--color-accent-soft) ring-(--color-accent) text-body text-(--color-foreground) file:border-0 file:bg-transparent file:text-sm file:font-medium focus:bg-(--color-background) disabled:cursor-not-allowed disabled:opacity-50 transition-transform duration-150 ease-in-out' : ''}`}
           >
             Upload File
           </span>
         </Label>
-        <div className='text-xs md:text-sm text-[var(--color-foreground)] p-2 rounded z-10 '>
+        <div className='text-xs md:text-sm text-(--color-foreground) p-2 rounded-sm z-10 '>
           {selectedFileName || 'No file chosen'}
         </div>
         <Input

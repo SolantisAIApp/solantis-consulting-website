@@ -34,7 +34,7 @@ export const GradientCTAButton: React.FC<{ children: React.ReactNode }> = ({
         size='lg'
         className='inline-flex items-center px-0'
       >
-        <span className='bg-clip-text text-transparent bg-gradient-to-r from-electricBlue via-darkElectricBlue to-mercury inline-flex items-center hover:from-mercury hover:via-darkElectricBlue hover:to-electricBlue'>
+        <span className='bg-clip-text text-transparent bg-linear-to-r from-electricBlue via-darkElectricBlue to-mercury inline-flex items-center hover:from-mercury hover:via-darkElectricBlue hover:to-electricBlue'>
           {children}
           <ChevronRight className='stroke-electricBlue max-h-4' />
         </span>

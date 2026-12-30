@@ -71,16 +71,16 @@ const ServicesPage = async () => {
             // Map to render Cards
             let cardStyles: CardStyles = {
               color: 'gradientGrayDetail',
-              border: 'border-2 border-[var(--color-primary)]',
-              iconColor: 'text-[var(--color-foreground)]',
+              border: 'border-2 border-(--color-primary)',
+              iconColor: 'text-(--color-foreground)',
               gridClass: 'col-span-5',
             };
 
             if (service.additionalInfo.group === 'main') {
               cardStyles = {
                 color: 'gradientPrimary',
-                border: 'border-2 border-[var(--color-accent-soft)]',
-                iconColor: 'text-[var(--color-accent)]',
+                border: 'border-2 border-(--color-accent-soft)',
+                iconColor: 'text-(--color-accent)',
                 gridClass: 'col-span-7 lg:my-1 lg:mr-8',
               };
             }
@@ -96,7 +96,7 @@ const ServicesPage = async () => {
                 <Card
                   edge='rounded'
                   color={cardStyles.color}
-                  className={`transition-all duration-300 ease-in-out transform hover:scale-105 ${cardStyles.border} hover:border-[var(--color-highlight)] ${cardStyles.gridClass} pt-2 lg:min-h-[40rem]`}
+                  className={`transition-all duration-300 ease-in-out transform hover:scale-105 ${cardStyles.border} hover:border-(--color-highlight) ${cardStyles.gridClass} pt-2 lg:min-h-160`}
                 >
                   <CardHeader>
                     <ServiceIcon
@@ -130,7 +130,7 @@ const ServicesPage = async () => {
                       <SmallCTAButton className='md:hidden'>
                         {service.cta}
                       </SmallCTAButton>
-                      <CTAButton className='hidden md:flex !text-lg'>
+                      <CTAButton className='hidden md:flex text-lg!'>
                         {service.cta}
                       </CTAButton>
                     </Link>

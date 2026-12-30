@@ -47,7 +47,7 @@ const itemVariants = {
 const NavigationBar = () => {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const navContentClass = dropdownOpen ? 'opacity-0' : 'opacity-80';
-  const navBarOverlayClass = dropdownOpen ? 'bg-[var(--color-background)]' : '';
+  const navBarOverlayClass = dropdownOpen ? 'bg-(--color-background)' : '';
 
   return (
     <nav
@@ -104,7 +104,7 @@ const NavigationBar = () => {
           </div>
         </DropdownMenuPrimitive.Trigger>
         <DropdownMenuPrimitive.Portal>
-          <DropdownMenuPrimitive.Content className='top-0 min-h-screen w-screen flex flex-col items-start bg-[var(--color-background)] focus:outline-none'>
+          <DropdownMenuPrimitive.Content className='top-0 min-h-screen w-screen flex flex-col items-start bg-(--color-background) focus:outline-hidden'>
             <motion.div
               variants={containerVariants}
               initial='hidden'

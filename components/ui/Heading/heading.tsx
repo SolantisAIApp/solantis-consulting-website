@@ -11,7 +11,7 @@ const headingVariants = cva(
     variants: {
       size: {
         h1Default:
-          'mb-4 pt-5 pb-0.5 text-[2.5rem] leading-none font-extrabold tracking-[0.007em] md:text-5xl md:pt-11 md:pb-1 lg:text-6xl lg:pt-[1.625rem] lg:tracking-[0.09em]',
+          'mb-4 pt-5 pb-0.5 text-[2.5rem] leading-none font-extrabold tracking-[0.007em] md:text-5xl md:pt-11 md:pb-1 lg:text-6xl lg:pt-6.5 lg:tracking-[0.09em]',
         h1Accent: 'text-6xl font-black md:text-7xl lg:text-8xl pb-2',
         h2Big:
           'text-[2.5rem] font-extrabold tracking-[0.007em] md:text-5xl lg:text-6xl',
@@ -27,15 +27,14 @@ const headingVariants = cva(
       },
 
       color: {
-        default: 'text-[var(--color-foreground)]',
+        default: 'text-(--color-foreground)',
         h1accent:
-          'bg-clip-text text-transparent bg-gradient-to-r from-[var(--color-muted)] to-[var(--color-foreground)] drop-shadow-lg',
-        h2accent: 'text-[var(--color-accent)]',
+          'bg-clip-text text-transparent bg-linear-to-r from-(--color-muted) to-(--color-foreground) drop-shadow-lg',
+        h2accent: 'text-(--color-accent)',
         h2accentgradient:
-          'bg-clip-text text-transparent bg-gradient-to-r from-[var(--color-accent)] to-[var(--color-accent-active)]',
-        lighter: 'text-[var(--color-muted)]',
-        white:
-          'text-[var(--color-background)] dark:text-[var(--color-foreground)]',
+          'bg-clip-text text-transparent bg-linear-to-r from-(--color-accent) to-(--color-accent-active)',
+        lighter: 'text-(--color-muted)',
+        white: 'text-(--color-background) dark:text-(--color-foreground)',
       },
     },
     defaultVariants: {
@@ -121,7 +120,7 @@ export const MotionHeading: React.FC<HeadingProps & MotionProps> = ({
       <span className='sr-only'>{text}</span>
       <motion.div className={spanText && 'text-left w-11/12'}>
         <motion.span
-          className='inline font-[var(--font-exo2)] tracking-[0.008em]'
+          className='inline font-(--font-exo2) tracking-[0.008em]'
           aria-hidden
           initial='hidden'
           animate='visible'
@@ -139,7 +138,7 @@ export const MotionHeading: React.FC<HeadingProps & MotionProps> = ({
         </motion.span>
         {spanText && (
           <motion.span
-            className='inline font-[var(--font-exo2)] text-[var(--color-muted)] tracking-[0.008em] ml-2'
+            className='inline font-(--font-exo2) text-(--color-muted) tracking-[0.008em] ml-2'
             aria-hidden
             initial='hidden'
             animate='visible'
