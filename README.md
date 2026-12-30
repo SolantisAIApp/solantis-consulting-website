@@ -11,6 +11,7 @@ Texts that change between releases, such as the questions and answers, live in
 
 - **Change a text:** edit it in the [Studio](https://solantis-consulting.sanity.studio) and publish it. A
   webhook in Sanity then calls `/api/texts-changed`, and the site shows the new text within seconds.
+  The webhook calls only the live site, so a Vercel preview shows a published change after its next build.
 - **See a draft on the site:** switch on Draft Mode with the eye icon in the Vercel toolbar.
 - **Run the Studio locally:** `pnpm --dir studio dev`
 - **Put a change to the Studio online:** `pnpm --dir studio run deploy`
