@@ -222,7 +222,8 @@ export const ProjectModal: React.FC<{
   cta?: string | undefined;
 }
  */
-/* export const ServiceModal = React.forwardRef<HTMLDivElement, serviceModalData>(
+/* export const ServiceModal =
+React.forwardRef<HTMLDivElement, serviceModalData>(
   (
     { title, cta, icon, description, examples, technologies, features },
     ref,

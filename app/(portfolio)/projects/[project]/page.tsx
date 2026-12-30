@@ -187,7 +187,8 @@ const ProjectCaseStudyPage = async ({
                               return null;
                             },
                           )
-                        ) : // Handle cases where there are no subsections but there is a description array
+                        ) : // Handle cases where there are no subsections
+                        // but there is a description array
                         Array.isArray(sectionObject.description) &&
                           sectionObject.description.length > 0 ? (
                           <ul className='pl-0 flex flex-col items-start pr-4 text-xs/[1.2rem] tracking-[0.007em] antialiased text-pretty whitespace-normal text-[var(--color-foreground)] opacity-80 pb-1.5 md:text-lg md:max-w-screen-md md:mx-auto'>
@@ -216,7 +217,8 @@ const ProjectCaseStudyPage = async ({
           </CardContent>
         </Card>
       </div>
-      {/* Conditionally render the last section as h2 if title is "Stay Connected" */}
+      {/* Conditionally render the last section as h2
+          if title is "Stay Connected" */}
       {typeof lastSection === 'object' &&
         lastSection !== null &&
         'title' in lastSection &&

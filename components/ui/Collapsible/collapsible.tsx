@@ -55,7 +55,8 @@ const CollapsibleContent: React.FC<{
                 className='flex flex-row items-center text-[var(--color-foreground)] py-1 pb-2 justify-center md:mb-3 lg:mb-5'
               >
                 {parts.length > 1 ? (
-                  // Render parts separately with different styles if a colon is found
+                  // Render parts separately with different styles if a colon
+                  // is found
 
                   <div className='flex flex-col items-center'>
                     <Heading

@@ -16,21 +16,23 @@
     "target": "ES2022",
     "plugins": [
       {
-        "name": "next",
-      },
+        "name": "next"
+      }
     ],
     "paths": {
       "@/*": ["./*"],
-      "@/ui/*": ["components/ui/*"],
-    },
+      "@/ui/*": ["components/ui/*"]
+    }
   },
   "include": [
     "next-env.d.ts",
-   "**/*.ts", 
-   "**/*.tsx", 
-   ".next/types/**/*.ts",
-   "components/ui/**/*",
-   "components/ui/assets/**/*"
-, "components/Modal", "components/Header"  ],
-  "exclude": ["node_modules"],
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    "components/ui/**/*",
+    "components/ui/assets/**/*",
+    "components/Modal",
+    "components/Header"
+  ],
+  "exclude": ["node_modules"]
 }

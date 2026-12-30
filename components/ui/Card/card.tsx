@@ -117,4 +117,5 @@ export {
   CardContent,
 };
 
-// consider adding card items with all subcomponets and export (PrimaryCard and SecondaryCard)
+// consider adding card items with all subcomponets and export (PrimaryCard and
+// SecondaryCard)

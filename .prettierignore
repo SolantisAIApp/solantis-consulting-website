@@ -1,0 +1,12 @@
+# installed, built or generated
+pnpm-lock.yaml
+.next/
+.vercel/
+next-env.d.ts
+
+# the design reference stays as it was approved
+design/
+
+# written by hand or copied from the playbook
+*.md
+.claude/

@@ -1,0 +1,27 @@
+exclude: ^(design/|\.claude/)
+
+repos:
+  - repo: local
+    hooks:
+      - id: prettier
+        name: Prettier
+        entry: pnpm exec prettier --write --ignore-unknown
+        language: system
+        types: [text]
+      - id: eslint
+        name: ESLint
+        entry: pnpm exec eslint
+        language: system
+        files: \.(ts|tsx)$
+      - id: tsc
+        name: TypeScript type check
+        entry: pnpm type-check
+        language: system
+        files: \.(ts|tsx)$
+        pass_filenames: false
+
+  # Secret scan of the staged changes
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
