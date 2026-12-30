@@ -15,8 +15,13 @@ export const getServicesContent = () => Promise.resolve(servicesContent);
 
 export const getProjectsContent = () => Promise.resolve(projectsContent);
 
+// Leaves out unfinished drafts. A published question with a missing field stays
+// in, so that it stops the build.
 const QUESTIONS_QUERY = defineQuery(`
-  *[_type == "question"] | order(position asc) {
+  *[_type == "question" && (
+    !(coalesce(_originalId, _id) in path("drafts.**")) ||
+    (defined(question) && defined(answer) && defined(position))
+  )] | order(position asc) {
     _id, question, answer, position
   }
 `);
